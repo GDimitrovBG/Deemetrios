@@ -363,7 +363,7 @@ function SubCollectionSeo({ lang, setRoute, colId }) {
 // Slugs kept in sync with SILHOUETTE_IDS in router.js.
 const SILHOUETTE_PAGES = {
   rusalka: {
-    bg: "Русалка", en: "Mermaid",
+    bg: "Русалка", en: "Mermaid", el: "γοργόνα",
     h1_bg: "Булчински рокли русалка", h1_en: "Mermaid Wedding Dresses", h1_el: "Νυφικά γοργόνα",
     intro_bg: "Булчинската рокля тип русалка приляга плътно по тялото от бюста до коляното, след което се разширява във фина пола. Силуетът подчертава извивките и е идеален за булки, които искат чувствена, драматична визия. В Арети предлагаме оригинални модели Demetrios с този силует.",
     intro_en: "A mermaid wedding dress fits closely from the bust to the knee, then flares into a dramatic skirt. The silhouette accentuates the curves and suits brides who want a sensual, striking look. Areti offers original Demetrios mermaid gowns in Sofia.",
@@ -373,7 +373,7 @@ const SILHOUETTE_PAGES = {
     meta_el: "Νυφικά γοργόνα στη Σόφια — εφαρμοστή σιλουέτα που τονίζει τις καμπύλες. Αυθεντικά μοντέλα Demetrios, τιμές από 1.000 €.",
   },
   printsesa: {
-    bg: "Принцеса", en: "Ball gown",
+    bg: "Принцеса", en: "Ball gown", el: "πριγκίπισσα",
     h1_bg: "Булчински рокли принцеса", h1_en: "Ball Gown Wedding Dresses", h1_el: "Νυφικά πριγκίπισσα",
     intro_bg: "Булчинската рокля тип принцеса има прилепнал корсет и обемна пола, която създава класическа, приказна визия. Този силует е сред най-желаните за традиционни сватби и подхожда на почти всяка фигура. Разгледайте оригиналните модели принцеса на Demetrios в салон Арети, София.",
     intro_en: "A princess (ball gown) wedding dress pairs a fitted bodice with a full skirt for a classic, fairy-tale look. It is one of the most requested silhouettes for traditional weddings and flatters almost every body type. Explore original Demetrios ball gowns at Areti, Sofia.",
@@ -383,7 +383,7 @@ const SILHOUETTE_PAGES = {
     meta_el: "Νυφικά πριγκίπισσα στη Σόφια — εφαρμοστό μπούστο και πλούσια φούστα για κλασική εμφάνιση. Αυθεντικά μοντέλα Demetrios, από 1.000 €.",
   },
   "a-siluet": {
-    bg: "А-силует", en: "A-line",
+    bg: "А-силует", en: "A-line", el: "γραμμή Α",
     h1_bg: "Булчински рокли А-силует", h1_en: "A-Line Wedding Dresses", h1_el: "Νυφικά γραμμή Α",
     intro_bg: "Булчинската рокля с А-силует е прилепнала в горната част и плавно се разширява от талията надолу, оформяйки буквата „А“. Това е най-универсалният силует — балансиран, елегантен и ласкав за всяка фигура. В Арети това е най-голямата ни група модели Demetrios.",
     intro_en: "An A-line wedding dress is fitted through the top and flows out gently from the waist, forming an “A” shape. It is the most versatile silhouette — balanced, elegant and flattering on every body type. It is our largest group of Demetrios styles at Areti.",
@@ -396,36 +396,37 @@ const SILHOUETTE_PAGES = {
 
 function SilhouetteSeo({ lang, setRoute, goSilhouette, slug, count }) {
   const isBg = lang === "bg";
+  const T = (bg, en, el) => (lang === "el" ? el : isBg ? bg : en);
   const data = SILHOUETTE_PAGES[slug];
   if (!data) return null;
   const others = Object.entries(SILHOUETTE_PAGES).filter(([s]) => s !== slug);
   return (
     <section style={{ maxWidth: 820, margin: "0 auto", padding: "48px 24px 0" }}>
       <h2 style={{ fontFamily: "var(--f-display)", fontSize: "clamp(24px, 3vw, 36px)", fontWeight: 400, marginBottom: 12 }}>
-        {isBg ? `Защо да изберете рокля ${data.bg.toLowerCase()}?` : `Why choose a ${data.en.toLowerCase()} dress?`}
+        {T(`Защо да изберете рокля ${data.bg.toLowerCase()}?`, `Why choose a ${data.en.toLowerCase()} dress?`, `Γιατί να επιλέξετε νυφικό ${data.el};`)}
       </h2>
       <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-soft)", marginBottom: 16 }}>
-        {isBg ? data.intro_bg : data.intro_en}
+        {T(data.intro_bg, data.intro_en, data.intro_el || data.intro_en)}
       </p>
       <div style={{ display: "flex", gap: 24, flexWrap: "wrap", marginBottom: 24, fontSize: 14, color: "var(--ink-mute)" }}>
-        <span>{count} {isBg ? "модела в салона" : "styles in store"}</span>
-        <span>{isBg ? "Цени от 1 000 €" : "Prices from €1,000"}</span>
-        <span>{isBg ? "Оригинални Demetrios" : "Original Demetrios"}</span>
+        <span>{count} {T("модела в салона", "styles in store", "μοντέλα στο κατάστημα")}</span>
+        <span>{T("Цени от 1 000 €", "Prices from €1,000", "Τιμές από 1.000 €")}</span>
+        <span>{T("Оригинални Demetrios", "Original Demetrios", "Αυθεντικά Demetrios")}</span>
       </div>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 32 }}>
         <button className="btn btn-solid" onClick={() => setRoute("booking")}>
-          {isBg ? "Запази проба →" : "Book a fitting →"}
+          {T("Запази проба →", "Book a fitting →", "Κλείστε ραντεβού για δοκιμή →")}
         </button>
         <button className="btn" onClick={() => setRoute("collection")}>
-          {isBg ? "Всички булчински рокли" : "All wedding dresses"}
+          {T("Всички булчински рокли", "All wedding dresses", "Όλα τα νυφικά")}
         </button>
       </div>
       <div style={{ fontSize: 14, color: "var(--ink-soft)" }}>
-        <strong>{isBg ? "Други силуети:" : "Other silhouettes:"}</strong>{" "}
+        <strong>{T("Други силуети:", "Other silhouettes:", "Άλλες σιλουέτες:")}</strong>{" "}
         {others.map(([s, d], i) => (
           <span key={s}>
             <a href={withLang(`/collection/silueti/${s}`, lang)} onClick={(e) => { e.preventDefault(); goSilhouette && goSilhouette(s); }} style={{ color: "var(--ink-soft)", textDecoration: "underline" }}>
-              {isBg ? d.h1_bg : d.h1_en}
+              {T(d.h1_bg, d.h1_en, d.h1_el || d.h1_en)}
             </a>{i < others.length - 1 ? " · " : ""}
           </span>
         ))}
@@ -482,6 +483,7 @@ const SEASON_FAQ = {
 
 function SeasonSeo({ lang, setRoute, count }) {
   const isBg = lang === "bg";
+  const T = (bg, en, el) => (lang === "el" ? el : isBg ? bg : en);
   const [faqOpen, setFaqOpen] = useState({});
   const isPrerender = typeof window !== 'undefined' && window.__PRERENDER__;
   const faq = SEASON_FAQ[isBg ? "bg" : "en"];
@@ -531,12 +533,12 @@ function SeasonSeo({ lang, setRoute, count }) {
           {isBg ? "Запази първа проба →" : "Book a first-look fitting →"}
         </button>
         <a className="btn" href={withLang("/collection", lang)} onClick={(e) => { e.preventDefault(); setRoute("collection"); }}>
-          {isBg ? "Всички булчински рокли" : "All wedding dresses"}
+          {T("Всички булчински рокли", "All wedding dresses", "Όλα τα νυφικά")}
         </a>
       </div>
 
       <h2 className="season-faq-head">
-        {isBg ? "Често задавани въпроси" : "Frequently asked questions"}
+        {T("Често задавани въпроси", "Frequently asked questions", "Συχνές ερωτήσεις")}
       </h2>
       <div className="collection-faq">
         {faq.map(({ q, a }, i) => (
@@ -574,15 +576,28 @@ const EVENING_FAQ = {
     { q: "Do you alter evening dresses?", a: "Yes — alterations are done in our own atelier by the same seamstress who works on the bridal gowns. Shortening, taking in or adjusting straps takes 1–2 weeks." },
     { q: "Are these dresses suitable as a wedding guest?", a: "Yes. Much of the evening collection works for weddings as a guest, christenings or formal dinners — more discreet colours and cuts that never compete with the bride." },
   ],
+  el: [
+    { q: "Πόσο κοστίζει ένα βραδινό φόρεμα στη Σόφια;", a: "Οι τιμές των βραδινών και επίσημων φορεμάτων στην Areti εξαρτώνται από το μοντέλο και την κατασκευή — ρωτήστε κατά την κράτηση, καθώς τα διαθέσιμα αλλάζουν κάθε σεζόν. Κάθε τιμή περιλαμβάνει συμβουλευτική με στυλίστρια και απεριόριστες δοκιμές." },
+    { q: "Πότε να επιλέξω φόρεμα για χορό αποφοίτησης;", a: "Προτείνουμε 3–4 μήνες πριν από τον χορό. Τα πιο περιζήτητα μοντέλα και μεγέθη φεύγουν πρώτα, και οι μεταποιήσεις χρειάζονται άλλες 1–2 εβδομάδες. Για χορούς τον Μάιο–Ιούνιο, ο Φεβρουάριος είναι η άνετη στιγμή να έρθετε." },
+    { q: "Ποιο βραδινό φόρεμα ταιριάζει στη σιλουέτα μου;", a: "Η γραμμή Α είναι η πιο ευέλικτη και κολακεύει σχεδόν κάθε σωματότυπο. Η γοργόνα τονίζει τις καμπύλες για πιο τολμηρή εμφάνιση. Η πριγκίπισσα τονίζει τη μέση και δίνει όγκο. Ο πιο γρήγορος τρόπος να το καταλάβετε είναι να δοκιμάσετε και τις τρεις." },
+    { q: "Κάνετε μεταποιήσεις στα βραδινά φορέματα;", a: "Ναι — οι μεταποιήσεις γίνονται στο δικό μας εργαστήριο, από την ίδια μοδίστρα που δουλεύει τα νυφικά. Κόντεμα, στένεμα ή αλλαγή στις τιράντες διαρκούν 1–2 εβδομάδες." },
+    { q: "Είναι κατάλληλα τα φορέματα για καλεσμένη σε γάμο;", a: "Ναι. Μεγάλο μέρος της βραδινής συλλογής ταιριάζει για καλεσμένη σε γάμο, βάφτιση ή επίσημο δείπνο — πιο διακριτικά χρώματα και κοψίματα που δεν ανταγωνίζονται τη νύφη." },
+  ],
 };
 
 function EveningSeoContent({ lang, setRoute }) {
   const isBg = lang === "bg";
+  const T = (bg, en, el) => (lang === "el" ? el : isBg ? bg : en);
   const [faqOpen, setFaqOpen] = useState({});
   const isPrerender = typeof window !== 'undefined' && window.__PRERENDER__;
-  const faq = EVENING_FAQ[isBg ? "bg" : "en"];
+  const faq = EVENING_FAQ[lang] || EVENING_FAQ.en;
 
-  const occasions = isBg ? [
+  const occasions = lang === "el" ? [
+    { t: "Χορός αποφοίτησης", d: "Η πιο φωτογραφημένη βραδιά της σχολικής ζωής. Ένα μακρύ φόρεμα με εντυπωσιακή πλάτη ή ντεκολτέ — μια εμφάνιση που θα βλέπετε στις φωτογραφίες για χρόνια." },
+    { t: "Καλεσμένη σε γάμο", d: "Ένα επίσημο φόρεμα σε πιο διακριτικό χρώμα, που δείχνει γιορτινό χωρίς να ανταγωνίζεται τη νύφη." },
+    { t: "Βάφτιση ή οικογενειακή γιορτή", d: "Ένα κομψό, πιο συγκρατημένο κόψιμο, άνετο για μια μεγάλη μέρα με τους δικούς σας." },
+    { t: "Κοκτέιλ και εταιρικές εκδηλώσεις", d: "Ένα πιο κοντό ή ίσιο φόρεμα με καθαρή γραμμή — επίσημο, αλλά όχι τελετουργικό." },
+  ] : isBg ? [
     { t: "Абитуриентски бал", d: "Най-снимания ден от гимназията. Дълга бална рокля с ефектен гръб или деколте — визия, която ще гледате на снимките години напред." },
     { t: "Сватба като гостенка", d: "Официална рокля в по-дискретен цвят, която изглежда празнично, без да конкурира булката." },
     { t: "Кръщене и семеен празник", d: "Елегантна, по-сдържана кройка, удобна за цял ден сред близките." },
@@ -597,30 +612,26 @@ function EveningSeoContent({ lang, setRoute }) {
   return (
     <section className="collection-seo seo-ed">
       <div className="seo-ed-block">
-        <div className="seo-ed-kicker">{isBg ? "Съвети" : "Advice"}</div>
-        <h2 className="seo-ed-h">{isBg ? "Как да изберете бална рокля" : "How to choose an evening dress"}</h2>
+        <div className="seo-ed-kicker">{T("Съвети", "Advice", "Συμβουλές")}</div>
+        <h2 className="seo-ed-h">{T("Как да изберете бална рокля", "How to choose an evening dress", "Πώς να επιλέξετε βραδινό φόρεμα")}</h2>
         <p className="seo-ed-p">
-          {isBg
-            ? "Изборът на бална рокля започва от силуета, а не от цвета. А-силуетът е най-универсален и ласкае почти всяка фигура; русалката подчертава извивките; принцесата акцентира талията и създава обем. След това идват тъканта и детайлите — сатенът изглежда по-плътен и структуриран, тюлът с мъниста улавя светлината, дантелата придава мекота. В салона можете да пробвате неограничен брой модели, а корекциите се правят на място в ателието."
-            : "Choosing an evening dress starts with the silhouette, not the colour. The A-line is the most universal and flatters almost every figure; the mermaid accentuates curves; the ball gown emphasises the waist and adds volume. Fabric and detail come next — satin reads denser and more structured, beaded tulle catches the light, lace softens the line. You can try on as many styles as you like, and alterations happen in our own atelier."}
+          {T("Изборът на бална рокля започва от силуета, а не от цвета. А-силуетът е най-универсален и ласкае почти всяка фигура; русалката подчертава извивките; принцесата акцентира талията и създава обем. След това идват тъканта и детайлите — сатенът изглежда по-плътен и структуриран, тюлът с мъниста улавя светлината, дантелата придава мекота. В салона можете да пробвате неограничен брой модели, а корекциите се правят на място в ателието.", "Choosing an evening dress starts with the silhouette, not the colour. The A-line is the most universal and flatters almost every figure; the mermaid accentuates curves; the ball gown emphasises the waist and adds volume. Fabric and detail come next — satin reads denser and more structured, beaded tulle catches the light, lace softens the line. You can try on as many styles as you like, and alterations happen in our own atelier.", "Η επιλογή βραδινού φορέματος ξεκινά από τη σιλουέτα, όχι από το χρώμα. Η γραμμή Α είναι η πιο ευέλικτη και κολακεύει σχεδόν κάθε σωματότυπο· η γοργόνα τονίζει τις καμπύλες· η πριγκίπισσα τονίζει τη μέση και δίνει όγκο. Το ύφασμα δίνει τη διάθεση: το σατέν και το μικάντο δείχνουν ακριβά και φωτογραφίζονται υπέροχα, ενώ το τούλι και το σιφόν είναι ελαφριά και άνετα για χορό. Κλείστε ραντεβού και δοκιμάστε τις διαφορετικές σιλουέτες από κοντά — η διαφορά φαίνεται από την πρώτη ματιά στον καθρέφτη.")}
         </p>
       </div>
 
       <div className="seo-ed-rule" />
 
       <div className="seo-ed-block">
-        <div className="seo-ed-kicker">{isBg ? "Сезон 2027" : "2027 season"}</div>
-        <h2 className="seo-ed-h">{isBg ? "Тенденции при балните рокли 2027" : "Ball & prom dress trends 2027"}</h2>
+        <div className="seo-ed-kicker">{T("Сезон 2027", "2027 season", "Σεζόν 2027")}</div>
+        <h2 className="seo-ed-h">{T("Тенденции при балните рокли 2027", "Ball & prom dress trends 2027", "Τάσεις στα φορέματα χορού 2027")}</h2>
         <p className="seo-ed-p">
-          {isBg
-            ? "За сезон 2027 балните рокли залагат на наситени цветове — изумрудено, виолетово, бордо и тъмносиньо изглеждат скъпо на снимка и подхождат на повечето тенове. Силуетите са два водещи: ефектната русалка за по-смела визия и чистата А-линия с баска талия за елегантна, универсална линия. При материите блести тюлът с мъниста, а структурното сатен и микадо дават модерна, изчистена визия. Разгледайте актуалните бални и абитуриентски рокли 2027 по-долу и ги пробвайте на място в София."
-            : "For the 2027 season, ball and prom dresses lean into rich colours — emerald, violet, burgundy and navy read expensive in photos and suit most skin tones. Two silhouettes lead: the striking mermaid for a bolder look and the clean A-line with a basque waist for an elegant, versatile line. In fabrics, beaded tulle shines, while structured satin and mikado give a modern, clean look. Browse the current 2027 ball and prom dresses below and try them on in Sofia."}
+          {T("За сезон 2027 балните рокли залагат на наситени цветове — изумрудено, виолетово, бордо и тъмносиньо изглеждат скъпо на снимка и подхождат на повечето тенове. Силуетите са два водещи: ефектната русалка за по-смела визия и чистата А-линия с баска талия за елегантна, универсална линия. При материите блести тюлът с мъниста, а структурното сатен и микадо дават модерна, изчистена визия. Разгледайте актуалните бални и абитуриентски рокли 2027 по-долу и ги пробвайте на място в София.", "For the 2027 season, ball and prom dresses lean into rich colours — emerald, violet, burgundy and navy read expensive in photos and suit most skin tones. Two silhouettes lead: the striking mermaid for a bolder look and the clean A-line with a basque waist for an elegant, versatile line. In fabrics, beaded tulle shines, while structured satin and mikado give a modern, clean look. Browse the current 2027 ball and prom dresses below and try them on in Sofia.", "Για τη σεζόν 2027, τα φορέματα χορού και αποφοίτησης στρέφονται σε πλούσια χρώματα — σμαραγδί, βιολετί, μπορντό και μπλε navy δείχνουν ακριβά στις φωτογραφίες και ταιριάζουν στους περισσότερους τόνους δέρματος. Δύο σιλουέτες πρωταγωνιστούν: η εντυπωσιακή γοργόνα για πιο τολμηρή εμφάνιση και η κλασική γραμμή Α για άνεση και κομψότητα. Οι λεπτομέρειες κάνουν τη διαφορά — λάμψη, ανοιχτή πλάτη, σκίσιμο στη φούστα.")}
         </p>
       </div>
 
       <div className="seo-ed-block">
-        <div className="seo-ed-kicker">{isBg ? "Поводи" : "Occasions"}</div>
-        <h2 className="seo-ed-h">{isBg ? "За какви поводи" : "For which occasions"}</h2>
+        <div className="seo-ed-kicker">{T("Поводи", "Occasions", "Περιστάσεις")}</div>
+        <h2 className="seo-ed-h">{T("За какви поводи", "For which occasions", "Για ποιες περιστάσεις")}</h2>
         <div className="seo-ed-cards">
           {occasions.map(o => (
             <div key={o.t} className="seo-ed-card">
@@ -630,15 +641,16 @@ function EveningSeoContent({ lang, setRoute }) {
           ))}
         </div>
         <p className="seo-ed-note">
-          {isBg ? "Търсите булчинска, а не официална рокля? " : "Looking for a wedding dress rather than a formal one? "}
-          <a href={isBg ? "/collection" : "/en/collection"} onClick={(e) => { e.preventDefault(); setRoute("collection"); }}>
-            {isBg ? "Вижте булчинската колекция →" : "See the bridal collection →"}
+          {T("Търсите булчинска, а не официална рокля? ", "Looking for a wedding dress rather than a formal one? ", "Ψάχνετε νυφικό και όχι επίσημο φόρεμα; ")}
+          <a href={T("/collection", "/en/collection", "/el/collection")} onClick={(e) => { e.preventDefault(); setRoute("collection"); }}>
+            {T("Вижте булчинската колекция →", "See the bridal collection →", "Δείτε τη συλλογή νυφικών →")}
           </a>
-          {isBg ? " Или направете " : " Or take the "}
-          <a href={isBg ? "/kviz" : "/en/kviz"} onClick={(e) => { e.preventDefault(); setRoute("quiz"); }}>
-            {isBg ? "безплатния тест за силует →" : "free silhouette quiz →"}
+          {T(" Или направете ", " Or take the ", " Ή κάντε το ")}
+          <a href={T("/kviz", "/en/kviz", "/el/kviz")} onClick={(e) => { e.preventDefault(); setRoute("quiz"); }}>
+            {T("безплатния тест за силует →", "free silhouette quiz →", "δωρεάν τεστ σιλουέτας →")}
           </a>
         </p>
+        {lang !== "el" && (<>
         <p className="seo-ed-note">
           {isBg ? "Наръчници: " : "Guides: "}
           <a href={blogHref("abiturientski-balni-rokli-sofia", lang)}>{isBg ? "как да изберете абитуриентска рокля" : "how to choose a prom dress"}</a>
@@ -653,10 +665,11 @@ function EveningSeoContent({ lang, setRoute }) {
             {isBg ? "официални рокли под наем или покупка →" : "formal dresses to rent or buy →"}
           </a>
         </p>
+        </>)}
       </div>
 
       <h2 className="seo-ed-faq-head">
-        {isBg ? "Често задавани въпроси" : "Frequently asked questions"}
+        {T("Често задавани въпроси", "Frequently asked questions", "Συχνές ερωτήσεις")}
       </h2>
       <div className="collection-faq">
         {faq.map(({ q, a }, i) => (
@@ -692,7 +705,7 @@ export const dressHasMaterial = (d, slug) => d.collection !== 'evening' && (MATE
 
 const MATERIAL_PAGES = {
   dantela: {
-    bg: "дантела", en: "lace",
+    bg: "дантела", en: "lace", el: "δαντέλα",
     h1_bg: "Булчински рокли с дантела", h1_en: "Lace Wedding Dresses", h1_el: "Νυφικά με δαντέλα",
     intro_bg: "Дантелата е най-романтичната материя за булчинска рокля — смекчава линията, добавя дълбочина и текстура и изглежда еднакво добре на класическа и на модерна визия. В Арети предлагаме оригинални модели Demetrios с фина, ръчно бродирана и 3D дантела, често съчетана с тюл или сатен.",
     intro_en: "Lace is the most romantic fabric for a wedding dress — it softens the line, adds depth and texture, and looks equally at home on a classic or a modern gown. Areti offers original Demetrios styles in delicate, hand-embroidered and 3D lace, often paired with tulle or satin.",
@@ -702,7 +715,7 @@ const MATERIAL_PAGES = {
     meta_el: "Νυφικά με δαντέλα στη Σόφια — λεπτή, κεντημένη και 3D δαντέλα. Αυθεντικά μοντέλα Demetrios, από 1.000 €. Πρόβα με ραντεβού στην Areti.",
   },
   tyul: {
-    bg: "тюл", en: "tulle",
+    bg: "тюл", en: "tulle", el: "τούλι",
     h1_bg: "Булчински рокли от тюл", h1_en: "Tulle Wedding Dresses", h1_el: "Νυφικά από τούλι",
     intro_bg: "Тюлът дава на роклята лекота и обем без тежест — затова е сред най-обичаните материи за булчинска рокля. Блестящият тюл и тюлът с мъниста улавят светлината и са особено ефектни на снимка. В Арети имаме широк избор оригинални модели Demetrios от тюл, във всички силуети.",
     intro_en: "Tulle gives a gown lightness and volume without weight — which is why it is one of the best-loved bridal fabrics. Sparkling tulle and beaded tulle catch the light and are especially striking in photographs. Areti carries a wide choice of original Demetrios tulle gowns across every silhouette.",
@@ -712,7 +725,7 @@ const MATERIAL_PAGES = {
     meta_el: "Νυφικά από τούλι στη Σόφια — αστραφτερό τούλι και τούλι με χάντρες, ελαφριά σιλουέτα. Αυθεντικά μοντέλα Demetrios, από 1.000 €.",
   },
   saten: {
-    bg: "сатен", en: "satin",
+    bg: "сатен", en: "satin", el: "σατέν",
     h1_bg: "Булчински рокли от сатен", h1_en: "Satin Wedding Dresses", h1_el: "Νυφικά από σατέν",
     intro_bg: "Сатенът е плътна, изчистена материя, която пада красиво и изглежда скъпо с минимум украса. Идеален е за модерна, елегантна булка, която търси чиста линия без излишен блясък. Разгледайте оригиналните сатенени модели Demetrios в салон Арети, София.",
     intro_en: "Satin is a dense, clean fabric that drapes beautifully and looks expensive with minimal embellishment. It is ideal for a modern, elegant bride who wants a clean line without excess sparkle. Explore the original Demetrios satin gowns at Areti, Sofia.",
@@ -722,7 +735,7 @@ const MATERIAL_PAGES = {
     meta_el: "Νυφικά από σατέν στη Σόφια — πυκνό, καθαρό ύφασμα με όμορφη πτώση. Αυθεντικά μοντέλα Demetrios, από 1.000 €. Πρόβα στην Areti.",
   },
   mikado: {
-    bg: "микадо", en: "mikado",
+    bg: "микадо", en: "mikado", el: "μικάντο",
     h1_bg: "Булчински рокли от микадо", h1_en: "Mikado Wedding Dresses", h1_el: "Νυφικά από μικάντο",
     intro_bg: "Микадото е плътен, структуриран копринен плат, който държи формата и създава архитектурни, скулптурни силуети. За булка, която иска изчистена, но впечатляваща визия, микадото е сред най-луксозните избори. В Арети предлагаме оригинални модели Demetrios от микадо.",
     intro_en: "Mikado is a dense, structured silk-blend fabric that holds its shape and creates architectural, sculptural silhouettes. For a bride who wants a clean yet commanding look, mikado is one of the most luxurious choices. Areti offers original Demetrios mikado gowns.",
@@ -735,36 +748,37 @@ const MATERIAL_PAGES = {
 
 function MaterialSeo({ lang, setRoute, goMaterial, slug, count }) {
   const isBg = lang === "bg";
+  const T = (bg, en, el) => (lang === "el" ? el : isBg ? bg : en);
   const data = MATERIAL_PAGES[slug];
   if (!data) return null;
   const others = Object.entries(MATERIAL_PAGES).filter(([s]) => s !== slug);
   return (
     <section style={{ maxWidth: 820, margin: "0 auto", padding: "48px 24px 0" }}>
       <h2 style={{ fontFamily: "var(--f-display)", fontSize: "clamp(24px, 3vw, 36px)", fontWeight: 400, marginBottom: 12 }}>
-        {isBg ? `Защо булчинска рокля от ${data.bg}?` : `Why a ${data.en} wedding dress?`}
+        {T(`Защо булчинска рокля от ${data.bg}?`, `Why a ${data.en} wedding dress?`, `Γιατί νυφικό με ${data.el};`)}
       </h2>
       <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-soft)", marginBottom: 16 }}>
-        {isBg ? data.intro_bg : data.intro_en}
+        {T(data.intro_bg, data.intro_en, data.intro_el || data.intro_en)}
       </p>
       <div style={{ display: "flex", gap: 24, flexWrap: "wrap", marginBottom: 24, fontSize: 14, color: "var(--ink-mute)" }}>
-        <span>{count} {isBg ? "модела в салона" : "styles in store"}</span>
-        <span>{isBg ? "Цени от 1 000 €" : "Prices from €1,000"}</span>
-        <span>{isBg ? "Оригинални Demetrios" : "Original Demetrios"}</span>
+        <span>{count} {T("модела в салона", "styles in store", "μοντέλα στο κατάστημα")}</span>
+        <span>{T("Цени от 1 000 €", "Prices from €1,000", "Τιμές από 1.000 €")}</span>
+        <span>{T("Оригинални Demetrios", "Original Demetrios", "Αυθεντικά Demetrios")}</span>
       </div>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 32 }}>
         <button className="btn btn-solid" onClick={() => setRoute("booking")}>
-          {isBg ? "Запази проба →" : "Book a fitting →"}
+          {T("Запази проба →", "Book a fitting →", "Κλείστε ραντεβού για δοκιμή →")}
         </button>
         <button className="btn" onClick={() => setRoute("collection")}>
-          {isBg ? "Всички булчински рокли" : "All wedding dresses"}
+          {T("Всички булчински рокли", "All wedding dresses", "Όλα τα νυφικά")}
         </button>
       </div>
       <div style={{ fontSize: 14, color: "var(--ink-soft)" }}>
-        <strong>{isBg ? "Други материи:" : "Other fabrics:"}</strong>{" "}
+        <strong>{T("Други материи:", "Other fabrics:", "Άλλα υφάσματα:")}</strong>{" "}
         {others.map(([s, d], i) => (
           <span key={s}>
             <a href={withLang(`/collection/materii/${s}`, lang)} onClick={(e) => { e.preventDefault(); goMaterial && goMaterial(s); }} style={{ color: "var(--ink-soft)", textDecoration: "underline" }}>
-              {isBg ? d.h1_bg : d.h1_en}
+              {T(d.h1_bg, d.h1_en, d.h1_el || d.h1_en)}
             </a>{i < others.length - 1 ? " · " : ""}
           </span>
         ))}
@@ -848,6 +862,7 @@ const CITY_PAGES = {
 
 function CitySeo({ lang, setRoute, goCity, slug, count }) {
   const isBg = lang === "bg";
+  const T = (bg, en, el) => (lang === "el" ? el : isBg ? bg : en);
   const data = CITY_PAGES[slug];
   if (!data) return null;
   const others = Object.entries(CITY_PAGES).filter(([s]) => s !== slug);
@@ -864,21 +879,21 @@ function CitySeo({ lang, setRoute, goCity, slug, count }) {
           : `Areti is in the Lozenets district of Sofia — ${data.distance_en} from ${city}. The first visit is for selection and measurements; we then alter the gown in our atelier and you return for a fitting and collection. We plan the schedule around the distance to keep your trips to a minimum.`}
       </p>
       <div style={{ display: "flex", gap: 24, flexWrap: "wrap", marginBottom: 24, fontSize: 14, color: "var(--ink-mute)" }}>
-        <span>{count} {isBg ? "модела в салона" : "styles in store"}</span>
-        <span>{isBg ? "Цени от 1 000 €" : "Prices from €1,000"}</span>
-        <span>{isBg ? "Оригинални Demetrios" : "Original Demetrios"}</span>
+        <span>{count} {T("модела в салона", "styles in store", "μοντέλα στο κατάστημα")}</span>
+        <span>{T("Цени от 1 000 €", "Prices from €1,000", "Τιμές από 1.000 €")}</span>
+        <span>{T("Оригинални Demetrios", "Original Demetrios", "Αυθεντικά Demetrios")}</span>
       </div>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 32 }}>
         <button className="btn btn-solid" onClick={() => setRoute("booking")}>
-          {isBg ? "Запази проба →" : "Book a fitting →"}
+          {T("Запази проба →", "Book a fitting →", "Κλείστε ραντεβού για δοκιμή →")}
         </button>
         <button className="btn" onClick={() => setRoute("collection")}>
-          {isBg ? "Всички булчински рокли" : "All wedding dresses"}
+          {T("Всички булчински рокли", "All wedding dresses", "Όλα τα νυφικά")}
         </button>
       </div>
 
       <h2 style={{ fontFamily: "var(--f-display)", fontSize: "clamp(22px, 2.6vw, 30px)", fontWeight: 400, marginBottom: 16 }}>
-        {isBg ? "Често задавани въпроси" : "Frequently asked questions"}
+        {T("Често задавани въпроси", "Frequently asked questions", "Συχνές ερωτήσεις")}
       </h2>
       <div style={{ marginBottom: 24 }}>
         {faq.map((item, i) => (
@@ -908,6 +923,7 @@ function CitySeo({ lang, setRoute, goCity, slug, count }) {
 function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette = null, initMaterial = null, initCity = null, goSilhouette, goMaterial, goCity, favorites = [], toggleFavorite, goProduct }) {
   const t = i18n[lang];
   const isBg = lang === "bg";
+  const T = (bg, en, el) => (lang === "el" ? el : isBg ? bg : en);
   // Locale-aware field picker for the landing-page data objects: prefers a
   // Greek *_el field when present, otherwise bg/en.
   const pk = (o, k) => (lang === "el" && o[k + "_el"]) ? o[k + "_el"] : isBg ? o[k + "_bg"] : o[k + "_en"];
@@ -1010,8 +1026,8 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
       : "колекции булчински рокли, Demetrios, Cosmobella, Platinum, Destination Romance, сватбени рокли София",
     jsonLd: { "@graph": [
       breadcrumbSchema([
-        { name: isBg ? "Начало" : "Home", url: "/" },
-        { name: isBg ? "Колекция" : "Collection", url: "/collection" },
+        { name: T("Начало", "Home", "Αρχική"), url: "/" },
+        { name: T("Колекция", "Collection", "Συλλογή"), url: "/collection" },
         ...(colData ? [{ name: colData.label, url: `/collection/${colData.id}` }] : []),
         ...(silData ? [{ name: pk(silData, "h1"), url: `/collection/silueti/${initSilhouette}` }] : []),
         ...(matData ? [{ name: pk(matData, "h1"), url: `/collection/materii/${initMaterial}` }] : []),
@@ -1163,7 +1179,7 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
                 <p className="collection-intro" style={{ borderLeft: "2px solid var(--champagne-deep)", paddingLeft: 16 }}>
                   {pk(seasonData, "notice")}{' '}
                   <a href={withLang("/booking", lang)} onClick={(e) => { e.preventDefault(); setRoute("booking"); }} style={{ color: "var(--ink-soft)", textDecoration: "underline" }}>
-                    {isBg ? "Запази час →" : "Book a fitting →"}
+                    {T("Запази час →", "Book a fitting →", "Κλείστε ραντεβού για δοκιμή →")}
                   </a>
                 </p>
               )}
@@ -1172,48 +1188,43 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
             <p className="collection-intro">
               {isBg ? cityData.intro_bg : cityData.intro_en}{' '}
               <a href={withLang("/booking", lang)} onClick={(e) => { e.preventDefault(); setRoute("booking"); }} style={{ color: "var(--ink-soft)", textDecoration: "underline" }}>
-                {isBg ? "Запазете час за проба →" : "Book a fitting →"}
+                {T("Запазете час за проба →", "Book a fitting →", "Κλείστε ραντεβού για δοκιμή →")}
               </a>
             </p>
           ) : matData ? (
             <p className="collection-intro">
               {pk(matData, "intro")}{' '}
               <a href={withLang("/collection", lang)} onClick={(e) => { e.preventDefault(); setRoute("collection"); }} style={{ color: "var(--ink-soft)", textDecoration: "underline" }}>
-                {isBg ? "Вижте всички булчински рокли →" : "See all wedding dresses →"}
+                {T("Вижте всички булчински рокли →", "See all wedding dresses →", "Δείτε όλα τα νυφικά →")}
               </a>
             </p>
           ) : silData ? (
             <p className="collection-intro">
               {pk(silData, "intro")}{' '}
               <a href={withLang("/collection", lang)} onClick={(e) => { e.preventDefault(); setRoute("collection"); }} style={{ color: "var(--ink-soft)", textDecoration: "underline" }}>
-                {isBg ? "Вижте всички булчински рокли →" : "See all wedding dresses →"}
+                {T("Вижте всички булчински рокли →", "See all wedding dresses →", "Δείτε όλα τα νυφικά →")}
               </a>
             </p>
           ) : activeColData ? (
             <>
               <p style={{ fontFamily: 'var(--f-serif)', fontSize: 16, fontStyle: 'italic', opacity: 0.7, marginTop: 12, maxWidth: 480 }}>
-                {lang === 'bg' ? activeColData.desc_bg : activeColData.desc_en}
+                {T(activeColData.desc_bg, activeColData.desc_en, activeColData.desc_el || activeColData.desc_en)}
               </p>
               <p className="collection-intro">
                 {activeCol === "evening"
-                  ? (isBg
-                      ? `Бални рокли в София — абитуриентски, официални и вечерни рокли за бал, сватба като гостенка, кръщене или коктейл. Подбрани от салон Арети в Лозенец. Проба по предварителен час, корекции в собственото ни ателие.`
-                      : `Evening, prom and formal dresses in Sofia — elegant gowns for proms, weddings, christenings and cocktail events. Curated by Areti bridal salon in Lozenets. Fittings by appointment.`)
-                  : (isBg
-                      ? `Луксозни булчински и сватбени рокли от колекция ${activeColData.label} — част от каталога на Demetrios в булчински салон Арети, София. Всяка рокля пристига директно от Demetrios, с безплатни корекции до деня на сватбата. Записване за проба по предварителен час.`
-                      : `Luxury ${activeColData.label} wedding dresses — part of the Demetrios catalogue at Areti bridal salon, Sofia. Every gown arrives directly from Demetrios, with free alterations until your wedding day. Fittings by appointment.`)}
+                  ? (T(
+                      `Бални рокли в София — абитуриентски, официални и вечерни рокли за бал, сватба като гостенка, кръщене или коктейл. Подбрани от салон Арети в Лозенец. Проба по предварителен час, корекции в собственото ни ателие.`, `Evening, prom and formal dresses in Sofia — elegant gowns for proms, weddings, christenings and cocktail events. Curated by Areti bridal salon in Lozenets. Fittings by appointment.`, `Βραδινά και επίσημα φορέματα στη Σόφια — κομψά φορέματα για χορό αποφοίτησης, γάμο, βάφτιση και κοκτέιλ. Επιλεγμένα από το νυφικό κατάστημα Areti στο Lozenets. Δοκιμές με ραντεβού.`))
+                  : T(`Луксозни булчински и сватбени рокли от колекция ${activeColData.label} — част от каталога на Demetrios в булчински салон Арети, София. Всяка рокля пристига директно от Demetrios, с безплатни корекции до деня на сватбата. Записване за проба по предварителен час.`, `Luxury ${activeColData.label} wedding dresses — part of the Demetrios catalogue at Areti bridal salon, Sofia. Every gown arrives directly from Demetrios, with free alterations until your wedding day. Fittings by appointment.`, `Πολυτελή νυφικά ${activeColData.label} — μέρος του καταλόγου Demetrios στο νυφικό κατάστημα Areti, Σόφια. Κάθε νυφικό έρχεται απευθείας από τη Demetrios, με δωρεάν μεταποιήσεις μέχρι τη μέρα του γάμου. Δοκιμές με ραντεβού.`)}
               </p>
             </>
           ) : (
             <p className="collection-intro">
-              {isBg
-                ? "Над 100 луксозни булчински и сватбени рокли в София от четирите колекции на Demetrios — Cosmobella, Demetrios, Platinum и Destination Romance. Пет силуета: А-силует, русалка, принцеса, права линия и бохо. Арети е булчински салон и официален представител на Demetrios в България от 1992 г. Цените са от 1 000 до 4 000 €, с безплатни корекции и записване за проба по предварителен час."
-                : "Over 100 luxury wedding dresses in Sofia from the four Demetrios collections — Cosmobella, Demetrios, Platinum and Destination Romance. Five silhouettes: A-line, mermaid, ball gown, column and boho. Areti is a bridal salon and the official Demetrios representative in Bulgaria since 1992. Prices from €1,000 to €4,000, with free alterations and fittings by appointment."}
+              {T("Над 100 луксозни булчински и сватбени рокли в София от четирите колекции на Demetrios — Cosmobella, Demetrios, Platinum и Destination Romance. Пет силуета: А-силует, русалка, принцеса, права линия и бохо. Арети е булчински салон и официален представител на Demetrios в България от 1992 г. Цените са от 1 000 до 4 000 €, с безплатни корекции и записване за проба по предварителен час.", "Over 100 luxury wedding dresses in Sofia from the four Demetrios collections — Cosmobella, Demetrios, Platinum and Destination Romance. Five silhouettes: A-line, mermaid, ball gown, column and boho. Areti is a bridal salon and the official Demetrios representative in Bulgaria since 1992. Prices from €1,000 to €4,000, with free alterations and fittings by appointment.", "Πάνω από 100 πολυτελή νυφικά στη Σόφια από τις τέσσερις συλλογές Demetrios — Cosmobella, Demetrios, Platinum και Destination Romance. Πέντε σιλουέτες: γραμμή Α, γοργόνα, πριγκίπισσα, ίσια γραμμή και boho. Η Areti είναι νυφικό κατάστημα και επίσημος αντιπρόσωπος της Demetrios στη Βουλγαρία από το 1992. Τιμές από 1.000 €.")}
             </p>
           )}
         </div>
         <div className="meta-stack">
-          <div className="count">{visibleItems.length} / {displayList.length} {isBg ? 'модела' : 'styles'}</div>
+          <div className="count">{visibleItems.length} / {displayList.length} {T('модела', 'styles', 'μοντέλα')}</div>
         </div>
       </div>
 
@@ -1249,7 +1260,7 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
       {filtersOpen && <FilterPanel t={t} lang={lang} filters={filters} setFilters={setFilters} onClose={() => setFiltersOpen(false)} />}
 
       <div className="mobile-grid-bar">
-        <span className="mobile-grid-count">{visibleItems.length} {isBg ? "модела" : "styles"}</span>
+        <span className="mobile-grid-count">{visibleItems.length} {T("модела", "styles", "μοντέλα")}</span>
         <div className="grid-toggle">
           <button className={gridCols === 1 ? "active" : ""} onClick={() => setGridCols(1)} aria-label="1 column">
             <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
@@ -1277,9 +1288,9 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
         {seasonData && seasonDresses.length === 0
           ? (pk(seasonData, "waiting"))
           : <>
-              {isBg ? `${headingCount} модела` : `${headingCount} styles`}
+              {T(`${headingCount} модела`, `${headingCount} styles`, `${headingCount} μοντέλα`)}
               <span className="grid-heading-count">
-                {isBg ? " в салона в София" : " at the Sofia showroom"}
+                {T(" в салона в София", " at the Sofia showroom", " στο κατάστημα της Σόφιας")}
               </span>
             </>}
       </h2>
@@ -1303,7 +1314,7 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
             <div style={{ display: "flex", alignItems: "center", gap: 16, justifyContent: "center", marginBottom: 28 }}>
               <div style={{ flex: 1, maxWidth: 200, height: 1, background: "var(--rule)" }} />
               <span style={{ fontFamily: "var(--f-serif)", fontStyle: "italic", fontSize: 14, color: "var(--ink-mute)" }}>
-                {visibleItems.length} {isBg ? "от" : "of"} {displayList.length}
+                {visibleItems.length} {T("от", "of", "από")} {displayList.length}
               </span>
               <div style={{ flex: 1, maxWidth: 200, height: 1, background: "var(--rule)" }} />
             </div>
@@ -1312,13 +1323,11 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
               <div style={{ height: "100%", background: "var(--champagne-deep)", borderRadius: 1, width: `${(visibleItems.length / displayList.length) * 100}%`, transition: "width .4s ease" }} />
             </div>
             <button className="btn btn-solid" onClick={handleLoadMore} style={{ minWidth: 220 }}>
-              {isBg
-                ? `Виж още ${Math.min(PAGE_SIZE, remaining)} ${remaining === 1 ? "рокля" : "рокли"}`
-                : `Load ${Math.min(PAGE_SIZE, remaining)} more`}
+              {T(`Виж още ${Math.min(PAGE_SIZE, remaining)} ${remaining === 1 ? "рокля" : "рокли"}`, `Load ${Math.min(PAGE_SIZE, remaining)} more`, `Φόρτωση ${Math.min(PAGE_SIZE, remaining)} ακόμη`)}
             </button>
             {nextColLabel && (
               <p style={{ fontFamily: "var(--f-serif)", fontStyle: "italic", fontSize: 13, color: "var(--ink-mute)", marginTop: 12 }}>
-                {isBg ? `Следва: ${nextColLabel}` : `Next up: ${nextColLabel}`}
+                {T(`Следва: ${nextColLabel}`, `Next up: ${nextColLabel}`, `Επόμενη: ${nextColLabel}`)}
               </p>
             )}
           </div>
@@ -1329,24 +1338,22 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
             <div style={{ display: "flex", alignItems: "center", gap: 16, justifyContent: "center", marginBottom: 28 }}>
               <div style={{ flex: 1, maxWidth: 200, height: 1, background: "var(--rule)" }} />
               <span style={{ fontFamily: "var(--f-display)", fontStyle: "italic", fontSize: 18, color: "var(--ink-soft)" }}>
-                {isBg ? "Разгледахте всичко" : "You've seen it all"}
+                {T("Разгледахте всичко", "You've seen it all", "Τα είδατε όλα")}
               </span>
               <div style={{ flex: 1, maxWidth: 200, height: 1, background: "var(--rule)" }} />
             </div>
             <p style={{ fontFamily: "var(--f-serif)", fontStyle: "italic", fontSize: 15, color: "var(--ink-mute)", marginBottom: 28 }}>
-              {isBg
-                ? "Искате ли да започнете от начало?"
-                : "Would you like to start over?"}
+              {T("Искате ли да започнете от начало?", "Would you like to start over?", "Θέλετε να ξεκινήσετε από την αρχή;")}
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <button className="btn btn-solid" onClick={handleRestart}>
-                {isBg ? "Към началото ↑" : "Back to top ↑"}
+                {T("Към началото ↑", "Back to top ↑", "Επιστροφή στην κορυφή ↑")}
               </button>
               <button className="btn" onClick={() => { setActiveCol(null); handleRestart(); }}>
-                {isBg ? "Всички колекции" : "All collections"}
+                {T("Всички колекции", "All collections", "Όλες οι συλλογές")}
               </button>
               <button className="btn" onClick={() => setRoute("booking")}>
-                {isBg ? "Запази проба →" : "Book a fitting →"}
+                {T("Запази проба →", "Book a fitting →", "Κλείστε ραντεβού για δοκιμή →")}
               </button>
             </div>
           </div>
@@ -1368,7 +1375,7 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="18" height="18">
             <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
           </svg>
-          <span>{isBg ? "Филтри" : "Filters"}</span>
+          <span>{T("Филтри", "Filters", "Φίλτρα")}</span>
           {activeCount > 0 && <span className="mfab-badge">{activeCount}</span>}
         </button>
         {mobileSheetOpen && (
@@ -1376,7 +1383,7 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
           <div className="msheet" onClick={e => e.stopPropagation()}>
             <div className="msheet-handle" />
             <div className="msheet-head">
-              <span>{isBg ? "Филтри и сортиране" : "Filter & Sort"}</span>
+              <span>{T("Филтри и сортиране", "Filter & Sort", "Φίλτρα & ταξινόμηση")}</span>
               <button className="msheet-close" onClick={() => setMobileSheetOpen(false)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" width="18" height="18">
                   <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -1386,10 +1393,10 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
 
             <div className="msheet-body">
               <div className="msheet-section">
-                <div className="msheet-label">{isBg ? "Колекция" : "Collection"}</div>
+                <div className="msheet-label">{T("Колекция", "Collection", "Συλλογή")}</div>
                 <div className="msheet-pills">
                   <span className={`filter-pill ${!activeCol ? "on" : ""}`} onClick={() => setActiveCol(null)}>
-                    {isBg ? "Всички" : "All"}
+                    {T("Всички", "All", "Όλα")}
                   </span>
                   {COLLECTIONS.map(c => (
                     <span key={c.id} className={`filter-pill ${activeCol === c.id ? "on" : ""}`} onClick={() => setActiveCol(c.id)}>
@@ -1400,7 +1407,7 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
               </div>
 
               <div className="msheet-section">
-                <div className="msheet-label">{isBg ? "Силует" : "Silhouette"}</div>
+                <div className="msheet-label">{T("Силует", "Silhouette", "Σιλουέτα")}</div>
                 <div className="msheet-pills">
                   {t.collection.silhouettes.map(s => (
                     <span key={s} className={`filter-pill ${(filters.silhouette || []).includes(s) ? "on" : ""}`}
@@ -1412,9 +1419,9 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
               </div>
 
               <div className="msheet-section">
-                <div className="msheet-label">{isBg ? "Подреди" : "Sort by"}</div>
+                <div className="msheet-label">{T("Подреди", "Sort by", "Ταξινόμηση")}</div>
                 <div className="msheet-pills">
-                  {[["new", isBg ? "Най-нови" : "Newest"]].map(([val, label]) => (
+                  {[["new", T("Най-нови", "Newest", "Νεότερα")]].map(([val, label]) => (
                     <span key={val} className={`filter-pill ${sortBy === val ? "on" : ""}`} onClick={() => setSortBy(val)}>{label}</span>
                   ))}
                 </div>
@@ -1424,11 +1431,11 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
             <div className="msheet-foot">
               {activeCount > 0 && (
                 <button className="msheet-reset" onClick={() => { setFilters({}); setActiveCol(null); }}>
-                  {isBg ? "Изчисти всички" : "Clear all"}
+                  {T("Изчисти всички", "Clear all", "Καθαρισμός")}
                 </button>
               )}
               <button className="btn btn-solid msheet-apply" onClick={() => setMobileSheetOpen(false)}>
-                {isBg ? `Виж ${displayList.length} модела` : `Show ${displayList.length} styles`}
+                {T(`Виж ${displayList.length} модела`, `Show ${displayList.length} styles`, `Εμφάνιση ${displayList.length} μοντέλων`)}
               </button>
             </div>
           </div>
@@ -1444,6 +1451,7 @@ function CollectionPage({ lang, setRoute, initCollection = null, initSilhouette 
 // Renders grid with collection-change dividers
 function CollectionGrid({ items, lang, gridCols, goProduct, favorites, toggleFavorite, activeCol }) {
   const isBg = lang === "bg";
+  const T = (bg, en, el) => (lang === "el" ? el : isBg ? bg : en);
   const rows = [];
   let lastCol = null;
 
@@ -1538,6 +1546,7 @@ function ProductPage({ lang, setRoute, productRef, favorites = [], toggleFavorit
   const dress = DRESSES.find(d => d.ref === productRef) || DRESSES[0];
   const isFav = favorites.includes(dress.ref);
   const isBg = lang === "bg";
+  const T = (bg, en, el) => (lang === "el" ? el : isBg ? bg : en);
   const heading = getProductHeading(dress, lang);
   const cardName = `Style ${dress.ref}`;
   // 2027 models carry the salon's own Bulgarian copy (story_bg); everything
@@ -1559,7 +1568,7 @@ function ProductPage({ lang, setRoute, productRef, favorites = [], toggleFavorit
     // Attribute-based title (silhouette + fabric), not the stored seo_title_*
     // templates — see buildProductTitle for why.
     title: buildProductTitle(dress, lang),
-    description: metaDesc || (isBg ? dress.seo_description_bg : dress.seo_description_en),
+    description: metaDesc || (T(dress.seo_description_bg, dress.seo_description_en, dress.seo_description_el || dress.seo_description_en)),
     image: dress.imgs?.[0] || dress.img,
     url: `/product/${dress.ref}`,
     type: "product",
@@ -1578,7 +1587,7 @@ function ProductPage({ lang, setRoute, productRef, favorites = [], toggleFavorit
         ...(dress.collection === "evening" ? [] : [enhancedProductSchema(dress, lang)]),
         breadcrumbSchema([
           { name: "Арети",                         url: "/" },
-          { name: isBg ? "Колекция" : "Collection", url: "/collection" },
+          { name: T("Колекция", "Collection", "Συλλογή"), url: "/collection" },
           ...(colData ? [{ name: colData.label, url: `/collection/${colData.id}` }] : []),
           { name: heading,                         url: `/product/${dress.ref}` },
         ]),
@@ -1605,7 +1614,7 @@ function ProductPage({ lang, setRoute, productRef, favorites = [], toggleFavorit
             ))}
             {galleryImgs.length > 4 && (
               <div className="thumb" style={{ background: "var(--bg-deep)", display: "grid", placeItems: "center", cursor: "pointer" }} onClick={() => setLightboxIdx(0)}>
-                <span style={{ fontSize: 11, letterSpacing: "0.28em", textTransform: "uppercase", color: "var(--ink-soft)" }}>+ {galleryImgs.length - 4} {isBg ? "снимки" : "photos"}</span>
+                <span style={{ fontSize: 11, letterSpacing: "0.28em", textTransform: "uppercase", color: "var(--ink-soft)" }}>+ {galleryImgs.length - 4} {T("снимки", "photos", "φωτογραφίες")}</span>
               </div>
             )}
           </div>
@@ -1616,13 +1625,13 @@ function ProductPage({ lang, setRoute, productRef, favorites = [], toggleFavorit
             <p className="desc">{productDescription}</p>
             <dl>
               {productSpecs.map((s) => {
-                const silSlug = s.label === (isBg ? "Силует" : "Silhouette") ? SILHOUETTE_SLUG_BY_VALUE[dress.silhouette] : null;
+                const silSlug = s.label === (T("Силует", "Silhouette", "Σιλουέτα")) ? SILHOUETTE_SLUG_BY_VALUE[dress.silhouette] : null;
                 // The fabric row links its material hub the same way the
                 // silhouette row links its silhouette hub. The material pages
                 // sit in Search Console as "discovered — currently not
                 // indexed": their only inbound links were each other. Every
                 // product page linking its hub gives Google ~100 real paths in.
-                const matSlug = s.label === (isBg ? "Тъкан" : "Fabric")
+                const matSlug = s.label === (T("Тъкан", "Fabric", "Ύφασμα"))
                   ? Object.keys(MATERIAL_MATCH).find(m => dressHasMaterial(dress, m))
                   : null;
                 const hubHref = silSlug ? `/collection/silueti/${silSlug}` : matSlug ? `/collection/materii/${matSlug}` : null;
@@ -1681,7 +1690,7 @@ function ProductPage({ lang, setRoute, productRef, favorites = [], toggleFavorit
           return (
             <section style={{ maxWidth: 820, margin: "0 auto", padding: "48px 24px 0" }}>
               <h2 style={{ fontFamily: "var(--f-display)", fontSize: 24, fontWeight: 400, marginBottom: 20 }}>
-                {isBg ? "Свързани статии" : "Related articles"}
+                {T("Свързани статии", "Related articles", "Σχετικά άρθρα")}
               </h2>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
                 {related.slice(0, 3).map(post => (
@@ -1727,8 +1736,8 @@ function Lightbox({ imgs, idx, setIdx, label, dress, lang }) {
 function WishlistPage({ lang, setRoute, favorites = [], toggleFavorite, goBooking }) {
   const t = i18n[lang];
   useSeo({
-    title: lang === "bg" ? "Любими — моят списък булчински рокли" : "Wishlist — My Saved Wedding Dresses",
-    description: lang === "bg" ? "Вашите запазени модели булчински рокли в Арети." : "Your saved wedding dress styles at Areti.",
+    title: lang === "bg" ? "Любими — моят списък булчински рокли" : lang === "el" ? "Αγαπημένα — τα νυφικά που αποθηκεύσατε" : "Wishlist — My Saved Wedding Dresses",
+    description: lang === "bg" ? "Вашите запазени модели булчински рокли в Арети." : lang === "el" ? "Τα νυφικά που αποθηκεύσατε στην Areti." : "Your saved wedding dress styles at Areti.",
     url: "/wishlist", lang, noindex: true,
   });
   const [sent, setSent] = useState(false);
@@ -1742,11 +1751,11 @@ function WishlistPage({ lang, setRoute, favorites = [], toggleFavorite, goBookin
       <div className="page-enter">
         <div className="confirmation" style={{ padding: "120px var(--gutter)", textAlign: "center" }}>
           <div className="check">✓</div>
-          <h2>{lang === "bg" ? "Запитването е изпратено" : "Inquiry sent"} <em>·</em></h2>
+          <h2>{lang === "bg" ? "Запитването е изпратено" : lang === "el" ? "Το αίτημα στάλθηκε" : "Inquiry sent"} <em>·</em></h2>
           <p style={{ fontFamily: "var(--f-serif)", fontSize: 18, fontStyle: "italic", color: "var(--ink-soft)", marginTop: 16 }}>
-            {lang === "bg" ? "Ще се свържем с вас до 24 часа." : "We'll get back to you within 24 hours."}
+            {lang === "bg" ? "Ще се свържем с вас до 24 часа." : lang === "el" ? "Θα επικοινωνήσουμε μαζί σας μέσα σε 24 ώρες." : "We'll get back to you within 24 hours."}
           </p>
-          <button className="btn" style={{ marginTop: 36 }} onClick={() => setRoute("home")}>{lang === "bg" ? "Към началото →" : "Go home →"}</button>
+          <button className="btn" style={{ marginTop: 36 }} onClick={() => setRoute("home")}>{lang === "bg" ? "Към началото →" : lang === "el" ? "Στην αρχική →" : "Go home →"}</button>
         </div>
       </div>
     );
@@ -1756,18 +1765,19 @@ function WishlistPage({ lang, setRoute, favorites = [], toggleFavorite, goBookin
     <div className="page-enter">
       <div className="collection-head">
         <div>
-          <div className="t-eyebrow" style={{ marginBottom: 24 }}>— {lang === "bg" ? "Любими" : "Wishlist"}</div>
-          <h1>{lang === "bg" ? <>Избрани <em>рокли</em></> : <>My <em>wishlist</em></>}</h1>
+          <div className="t-eyebrow" style={{ marginBottom: 24 }}>— {lang === "bg" ? "Любими" : lang === "el" ? "Αγαπημένα" : "Wishlist"}</div>
+          <h1>{lang === "bg" ? <>Избрани <em>рокли</em></> : lang === "el" ? <>Τα <em>αγαπημένα</em> μου</> : <>My <em>wishlist</em></>}</h1>
         </div>
         <div className="meta-stack">
           <div className="crumb">{favDresses.length}</div>
-          <div className="count">{lang === "bg" ? "рокли" : "styles"}</div>
+          <div className="count">{lang === "bg" ? "рокли" : lang === "el" ? "μοντέλα" : "styles"}</div>
         </div>
       </div>
       <div style={{ maxWidth: "var(--maxw)", margin: "0 auto", padding: "24px var(--gutter) 0" }}>
         <p style={{ fontFamily: "var(--f-serif)", fontStyle: "italic", fontSize: 16, color: "var(--ink-soft)", maxWidth: 480 }}>
           {lang === "bg"
             ? "Запазените от вас рокли. Можете да запитате за всички наведнъж."
+            : lang === "el" ? "Τα νυφικά που αποθηκεύσατε. Μπορείτε να ρωτήσετε για όλα μαζί."
             : "Your saved styles. You can inquire about all of them at once."}
         </p>
       </div>
@@ -1778,10 +1788,10 @@ function WishlistPage({ lang, setRoute, favorites = [], toggleFavorite, goBookin
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
           </svg>
           <p style={{ fontFamily: "var(--f-serif)", fontStyle: "italic", fontSize: 18, color: "var(--ink-mute)" }}>
-            {lang === "bg" ? "Все още нямате запазени рокли." : "No saved styles yet."}
+            {lang === "bg" ? "Все още нямате запазени рокли." : lang === "el" ? "Δεν έχετε αποθηκεύσει ακόμη νυφικά." : "No saved styles yet."}
           </p>
           <button className="btn" style={{ marginTop: 24 }} onClick={() => setRoute("collection")}>
-            {lang === "bg" ? "Разгледай колекцията →" : "Browse collection →"}
+            {lang === "bg" ? "Разгледай колекцията →" : lang === "el" ? "Δείτε τη συλλογή →" : "Browse collection →"}
           </button>
         </div>
       ) : (
@@ -1801,7 +1811,7 @@ function WishlistPage({ lang, setRoute, favorites = [], toggleFavorite, goBookin
                     </div>
                     <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
                       <button className="btn btn-solid" style={{ flex: 1, padding: "10px 0", fontSize: 10 }} onClick={() => goBooking ? goBooking(d) : setRoute("booking")}>
-                        {lang === "bg" ? "Запази проба" : "Book fitting"}
+                        {lang === "bg" ? "Запази проба" : lang === "el" ? "Δοκιμή" : "Book fitting"}
                       </button>
                       <button
                         className="wishlist-remove"
@@ -1820,8 +1830,8 @@ function WishlistPage({ lang, setRoute, favorites = [], toggleFavorite, goBookin
           </div>
 
           <div className="wishlist-inquiry">
-            <div className="t-eyebrow" style={{ marginBottom: 20 }}>— {lang === "bg" ? "Групово запитване" : "Group inquiry"}</div>
-            <h3>{lang === "bg" ? <>Попитайте за <em>всички наведнъж</em></> : <>Inquire about <em>all at once</em></>}</h3>
+            <div className="t-eyebrow" style={{ marginBottom: 20 }}>— {lang === "bg" ? "Групово запитване" : lang === "el" ? "Ομαδικό αίτημα" : "Group inquiry"}</div>
+            <h3>{lang === "bg" ? <>Попитайте за <em>всички наведнъж</em></> : lang === "el" ? <>Ρωτήστε για <em>όλα μαζί</em></> : <>Inquire about <em>all at once</em></>}</h3>
             <p style={{ fontFamily: "var(--f-serif)", fontStyle: "italic", fontSize: 15, color: "var(--ink-soft)", marginTop: 8, marginBottom: 32 }}>
               {lang === "bg"
                 ? `Изпращате запитване за ${favDresses.length} рокл${favDresses.length === 1 ? "я" : "и"}. Ще се свържем и ще насрочим проба.`
@@ -1836,11 +1846,11 @@ function WishlistPage({ lang, setRoute, favorites = [], toggleFavorite, goBookin
 
             <div className="fields-row" style={{ marginTop: 28 }}>
               <div className="field">
-                <label>{lang === "bg" ? "Име" : "Name"}</label>
+                <label>{lang === "bg" ? "Име" : lang === "el" ? "Όνομα" : "Name"}</label>
                 <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder={t.common.placeholder_name} />
               </div>
               <div className="field">
-                <label>{lang === "bg" ? "Телефон" : "Phone"}</label>
+                <label>{lang === "bg" ? "Телефон" : lang === "el" ? "Τηλέφωνο" : "Phone"}</label>
                 <input value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} placeholder="+359 ..." />
               </div>
             </div>
@@ -1849,8 +1859,8 @@ function WishlistPage({ lang, setRoute, favorites = [], toggleFavorite, goBookin
               <input type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="maria@example.com" />
             </div>
             <div className="field" style={{ marginTop: 16 }}>
-              <label>{lang === "bg" ? "Допълнително" : "Notes"}</label>
-              <textarea rows="3" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} placeholder={lang === "bg" ? "Дата на сватбата, бюджет, въпроси..." : "Wedding date, budget, questions..."} />
+              <label>{lang === "bg" ? "Допълнително" : lang === "el" ? "Σημειώσεις" : "Notes"}</label>
+              <textarea rows="3" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} placeholder={lang === "bg" ? "Дата на сватбата, бюджет, въпроси..." : lang === "el" ? "Ημερομηνία γάμου, προϋπολογισμός, ερωτήσεις..." : "Wedding date, budget, questions..."} />
             </div>
             <button
               className="btn btn-solid"

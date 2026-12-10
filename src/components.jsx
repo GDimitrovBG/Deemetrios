@@ -382,7 +382,7 @@ function FloatDial({ setRoute, lang }) {
           <line x1="3" y1="10" x2="21" y2="10"/>
         </svg>
       ),
-      label: lang === "bg" ? "Запази час" : "Book fitting",
+      label: lang === "bg" ? "Запази час" : lang === "el" ? "Ραντεβού" : "Book fitting",
       onClick: () => { setOpen(false); closeAll(); setRoute("booking"); },
     },
   ];

@@ -5,7 +5,7 @@ import { IMG, DRESSES } from './data';
 import { Img } from './components';
 import { BLOG_POSTS } from './blog_data';
 import { useSeo, orgSchema, articleSchema, breadcrumbSchema, blogPostPath } from './seo';
-import { faqSchema } from './seo-helpers';
+import { faqSchema, getProductHeading } from './seo-helpers';
 import { cdnImage, srcsetFor } from './cdn';
 import { blogHref, withLang } from './router';
 
@@ -182,12 +182,10 @@ function AboutPage({ lang, setRoute }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "clamp(40px, 6vw, 96px)", alignItems: "start" }}>
             <div>
               <h2 style={{ fontFamily: "var(--f-display)", fontStyle: "italic", fontSize: "clamp(40px, 6vw, 80px)", lineHeight: 1.05, color: "var(--bg)", marginBottom: 28 }}>
-                {isBg ? "Ексклузивно за" : "Exclusively for"}<br /><em style={{ color: "var(--champagne-deep)" }}>{isBg ? "България" : "Bulgaria"}</em>
+                {isBg ? "Ексклузивно за" : lang === "el" ? "Αποκλειστικά για" : "Exclusively for"}<br /><em style={{ color: "var(--champagne-deep)" }}>{isBg ? "България" : lang === "el" ? "τη Βουλγαρία" : "Bulgaria"}</em>
               </h2>
               <p style={{ fontFamily: "var(--f-serif)", fontStyle: "italic", fontSize: 18, lineHeight: 1.7, color: "rgba(255,253,248,0.65)", marginBottom: 36 }}>
-                {isBg
-                  ? "Арети е официален и ексклузивен представител на световно известната марка Demetrios в България. Всички рокли са внесени директно от производителя с гарантирано качество."
-                  : "Areti is the official and exclusive representative of the world-renowned Demetrios brand in Bulgaria. All gowns are imported directly from the manufacturer with guaranteed quality."}
+                {isBg ? "Арети е официален и ексклузивен представител на световно известната марка Demetrios в България. Всички рокли са внесени директно от производителя с гарантирано качество." : lang === "el" ? "Η Areti είναι ο επίσημος και αποκλειστικός αντιπρόσωπος του παγκοσμίως γνωστού οίκου Demetrios στη Βουλγαρία. Όλα τα νυφικά εισάγονται απευθείας από τον κατασκευαστή, με εγγυημένη ποιότητα." : "Areti is the official and exclusive representative of the world-renowned Demetrios brand in Bulgaria. All gowns are imported directly from the manufacturer with guaranteed quality."}
               </p>
               <button className="btn" onClick={() => setRoute("demetrios")}
                 style={{ borderColor: "rgba(255,253,248,0.4)", color: "var(--bg)" }}
@@ -241,7 +239,7 @@ function AboutPage({ lang, setRoute }) {
             <p style={{ fontFamily: "var(--f-serif)", fontSize: 18, lineHeight: 1.7 }}>
               {isBg ? "ул. Крум Попов 63" : "63 Krum Popov St."}<br />
               {isBg ? "Лозенец, София" : "Lozenets, Sofia"}<br />
-              {isBg ? "България" : "Bulgaria"}
+              {isBg ? "България" : lang === "el" ? "τη Βουλγαρία" : "Bulgaria"}
             </p>
           </div>
           <div>
@@ -439,9 +437,9 @@ function DemetriosPage({ lang, setRoute }) {
       {/* CTA band */}
       <div style={{ padding: "var(--s-9) var(--gutter)", textAlign: "center", borderTop: "1px solid var(--champagne)" }}>
         <div style={{ maxWidth: 500, margin: "0 auto" }}>
-          <div className="t-eyebrow" style={{ marginBottom: 16 }}>— {isBg ? "В Арети, София" : "At Areti, Sofia"}</div>
+          <div className="t-eyebrow" style={{ marginBottom: 16 }}>— {isBg ? "В Арети, София" : lang === "el" ? "Στην Areti, Σόφια" : "At Areti, Sofia"}</div>
           <h2 style={{ fontSize: "clamp(28px, 3.5vw, 48px)", marginBottom: 32 }}>
-            {isBg ? "Намери своята" : "Find your"} <em>{isBg ? "Demetrios рокля" : "Demetrios gown"}</em>
+            {isBg ? "Намери своята" : lang === "el" ? "Βρείτε το" : "Find your"} <em>{isBg ? "Demetrios рокля" : lang === "el" ? "νυφικό Demetrios σας" : "Demetrios gown"}</em>
           </h2>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <button className="btn" onClick={() => setRoute("collection")}>{t.cta} →</button>
@@ -554,7 +552,7 @@ function BlogPage({ lang, setRoute, goBlogPost }) {
       <div className="blog">
         <div className="blog-head">
           <div className="t-eyebrow" style={{ marginBottom: 24 }}>— {isBg ? "Истории, ритуали, занаят" : "Stories, rituals, craft"}</div>
-          <h1>{isBg ? "Нашият" : "Our"} <em>{isBg ? "блог" : "blog"}</em></h1>
+          <h1>{isBg ? "Нашият" : lang === "el" ? "Το" : "Our"} <em>{isBg ? "блог" : lang === "el" ? "blog μας" : "blog"}</em></h1>
         </div>
 
         {/* Featured post */}
@@ -634,6 +632,9 @@ function BlogPostPage({ lang, setRoute, postId, goBlogPost, goProduct, goBooking
     .map(ref => DRESSES.find(d => d.ref === ref))
     .filter(Boolean);
   const dressName = (p) => {
+    // data.js has no name_el — use the localized product heading on /el
+    // instead of falling through to the English name.
+    if (lang === 'el') return getProductHeading(p, 'el');
     const raw = isBg ? p.name_bg : p.name_en;
     if (raw && raw !== p.ref && !/^(Style\s)?\d+$/.test(raw.trim())) return raw;
     const col = { demetrios: 'Demetrios', cosmobella: 'Cosmobella', platinum: 'Platinum', destination: 'Destination' }[p.collection] || '';

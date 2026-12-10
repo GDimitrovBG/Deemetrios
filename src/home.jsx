@@ -325,25 +325,25 @@ function PriceRangesSection({ t, lang, setRoute }) {
     {
       name: "Cosmobella",
       range: "1 000 – 1 700 €",
-      desc: lang === "bg" ? "Модерна и смела — за булката с индивидуален стил." : "Modern and bold — for the bride with individual style.",
+      desc: lang === "bg" ? "Модерна и смела — за булката с индивидуален стил." : lang === "el" ? "Μοντέρνα και τολμηρή — για τη νύφη με προσωπικό στυλ." : "Modern and bold — for the bride with individual style.",
       id: "cosmobella",
     },
     {
       name: "Demetrios",
       range: "1 300 – 2 500 €",
-      desc: lang === "bg" ? "Класическа и елегантна булчинска линия." : "Classic and elegant bridal line.",
+      desc: lang === "bg" ? "Класическа и елегантна булчинска линия." : lang === "el" ? "Κλασική και κομψή νυφική σειρά." : "Classic and elegant bridal line.",
       id: "demetrios",
     },
     {
       name: "Destination",
       range: "1 000 – 1 400 €",
-      desc: lang === "bg" ? "Романтични рокли за сватба навсякъде по света." : "Romantic gowns for a wedding anywhere in the world.",
+      desc: lang === "bg" ? "Романтични рокли за сватба навсякъде по света." : lang === "el" ? "Ρομαντικά νυφικά για γάμο οπουδήποτε στον κόσμο." : "Romantic gowns for a wedding anywhere in the world.",
       id: "destination",
     },
     {
       name: "Platinum",
       range: "2 500 – 4 000 €",
-      desc: lang === "bg" ? "Луксозна серия с богата бродерия и кристали." : "Luxury series with rich embroidery and crystals.",
+      desc: lang === "bg" ? "Луксозна серия с богата бродерия и кристали." : lang === "el" ? "Πολυτελής σειρά με πλούσιο κέντημα και κρύσταλλα." : "Luxury series with rich embroidery and crystals.",
       id: "platinum",
     },
   ];
