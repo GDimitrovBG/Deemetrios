@@ -303,6 +303,7 @@ function ServicesSection({ t, lang }) {
 function MarqueeStrip({ lang }) {
   const base = lang === "en"
     ? ["Wedding dresses", "2027 Demetrios", "Handcrafted", "Sofia"]
+    : lang === "el" ? ["Νυφικά", "2027 Demetrios", "Χειροποίητα", "Σόφια"]
     : ["Булчински рокли", "2027 Demetrios", "Ръчна изработка", "София"];
   const items = [...base, ...base];
   return (

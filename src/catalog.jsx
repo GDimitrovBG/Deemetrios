@@ -94,6 +94,19 @@ const COLLECTION_FAQ = {
     { q: "How many dresses can I try on?", a: "There's no limit. Our stylist pre-selects 5–8 gowns based on your preferences, but you can add more. Most brides try 6–10 before making their choice." },
     { q: "Do you rent wedding dresses?", a: "Areti sells original Demetrios wedding dresses rather than renting. We believe the dress for your most important day should be yours alone — tailored to your figure and kept as a keepsake. For brides on a tighter budget, our Cosmobella collection starts from €1,000, and seasonal sales on previous-season styles often work out cheaper than renting." },
   ],
+  el: [
+    { q: "Πού θα βρω νυφικά στη Σόφια;", a: "Το κατάστημα Areti βρίσκεται στη συνοικία Lozenets της Σόφιας (οδός Krum Popov 63) και έχει πάνω από 100 νυφικά επί τόπου — αυθεντικά μοντέλα Demetrios σε 5 σιλουέτες και 4 συλλογές. Μπορείτε να δοκιμάσετε απεριόριστο αριθμό νυφικών με ραντεβού, και όλες οι μεταποιήσεις γίνονται στο δικό μας εργαστήριο." },
+    { q: "Πόσο κοστίζουν τα νυφικά στην Areti;", a: "Οι τιμές διαφέρουν ανά συλλογή: Cosmobella από 1.000 έως 1.800 €, Demetrios από 1.500 έως 2.800 €, Destination Romance από 1.200 έως 2.000 € και Demetrios Platinum από 2.500 έως 4.000 €. Η συμβουλευτική και μία δωρεάν μεταποίηση περιλαμβάνονται." },
+    { q: "Αξίζει να έρθω από την Ελλάδα για νυφικό στη Σόφια;", a: "Η Σόφια απέχει περίπου 3,5–4 ώρες οδικώς από τη Θεσσαλονίκη. Στην Areti βρίσκετε αυθεντικά νυφικά Demetrios με τιμές σε ευρώ, πάνω από 100 μοντέλα για δοκιμή σε μία επίσκεψη και μεταποιήσεις επί τόπου. Κλείστε ραντεβού από πριν, ώστε η στυλίστρια να έχει ετοιμάσει μοντέλα για εσάς." },
+    { q: "Ποιες σιλουέτες νυφικών προσφέρετε;", a: "Έχουμε πάνω από 100 νυφικά σε 5 σιλουέτες: γραμμή Α, γοργόνα, πριγκίπισσα, ίσια γραμμή και boho. Η καθεμία διατίθεται σε διάφορα υφάσματα, όπως δαντέλα, τούλι, μετάξι και σατέν." },
+    { q: "Πότε να αρχίσω να ψάχνω νυφικό;", a: "Προτείνουμε 8–12 μήνες πριν από τον γάμο. Η παραγγελία από τη Demetrios διαρκεί 3–4 μήνες, συν 1–2 μήνες για μεταποιήσεις. Για επείγουσες περιπτώσεις έχουμε νυφικά σε απόθεμα που μπορούν να μεταποιηθούν μέσα σε 2–3 εβδομάδες." },
+    { q: "Έχετε οικονομικά νυφικά;", a: "Ναι. Η συλλογή Cosmobella ξεκινά από 1.000 € και η Destination Romance από 1.200 €. Κάνουμε επίσης εποχιακές εκπτώσεις σε μοντέλα προηγούμενης σεζόν. Όλα τα νυφικά είναι αυθεντικά Demetrios με εγγύηση ποιότητας." },
+    { q: "Τι περιλαμβάνει το ραντεβού δοκιμής;", a: "Μια συνεδρία 60–90 λεπτών με προσωπική στυλίστρια, που επιλέγει νυφικά με βάση τη σιλουέτα και τις προτιμήσεις σας. Μπορείτε να δοκιμάσετε απεριόριστο αριθμό νυφικών. Το ραντεβού είναι δωρεάν και με κράτηση." },
+    { q: "Μπορώ να παραγγείλω νυφικό που δεν υπάρχει στο κατάστημα;", a: "Ναι. Ως επίσημος αντιπρόσωπος της Demetrios στη Βουλγαρία, μπορούμε να παραγγείλουμε οποιοδήποτε μοντέλο της τρέχουσας σεζόν. Η παράδοση διαρκεί 3–4 μήνες. Στο κατάστημα σας δείχνουμε ολόκληρο τον κατάλογο και δείγματα υφασμάτων." },
+    { q: "Κάνετε μεταποιήσεις;", a: "Ναι. Η μοδίστρα μας, η Κέτι, ειδικεύεται στις μεταποιήσεις νυφικών. Μία δωρεάν μεταποίηση περιλαμβάνεται σε κάθε νυφικό. Ο χρόνος ολοκλήρωσης είναι 1–2 εβδομάδες." },
+    { q: "Πόσα νυφικά μπορώ να δοκιμάσω;", a: "Δεν υπάρχει όριο. Η στυλίστρια προεπιλέγει 5–8 νυφικά με βάση τις προτιμήσεις σας, αλλά μπορείτε να προσθέσετε κι άλλα. Οι περισσότερες νύφες δοκιμάζουν 6–10 πριν αποφασίσουν." },
+    { q: "Νοικιάζετε νυφικά;", a: "Η Areti πουλά αυθεντικά νυφικά Demetrios και δεν τα νοικιάζει. Πιστεύουμε ότι το νυφικό της πιο σημαντικής σας μέρας πρέπει να είναι μόνο δικό σας — προσαρμοσμένο στη σιλουέτα σας και να το κρατήσετε ως ενθύμιο. Για μικρότερο προϋπολογισμό, η Cosmobella ξεκινά από 1.000 € και οι εποχιακές εκπτώσεις συχνά βγαίνουν φθηνότερες από την ενοικίαση." },
+  ],
 };
 
 const SILHOUETTE_INFO = {
@@ -111,6 +124,13 @@ const SILHOUETTE_INFO = {
     column:   { name: "Column", desc: "Elegant minimalism that follows the body's contours. A modern, refined choice for tall brides or destination weddings." },
     empire:   { name: "Boho", desc: "Light, flowing fabrics with romantic aesthetics. Comfortable and perfect for outdoor, beach or garden weddings." },
   },
+  el: {
+    aline:    { name: "Γραμμή Α", desc: "Η πιο ευέλικτη επιλογή — εφαρμόζει στο πάνω μέρος και ανοίγει απαλά από τη μέση. Κολακεύει κάθε σωματότυπο, τονίζει τη μέση και κρύβει τους γοφούς." },
+    mermaid:  { name: "Γοργόνα", desc: "Αγκαλιάζει το σώμα μέχρι τα γόνατα και ανοίγει δραματικά. Ιδανική για νύφες που θέλουν να αναδείξουν τις καμπύλες τους." },
+    ballgown: { name: "Πριγκίπισσα", desc: "Το κλασικό παραμυθένιο νυφικό — εφαρμοστό μπούστο και πλούσια φούστα. Ιδανικό για μεγάλες αίθουσες και μεγάλες γιορτές." },
+    column:   { name: "Ίσια γραμμή", desc: "Κομψός μινιμαλισμός που ακολουθεί το περίγραμμα του σώματος. Μοντέρνα, εκλεπτυσμένη επιλογή για ψηλές νύφες ή γάμους σε προορισμό." },
+    empire:   { name: "Boho", desc: "Ελαφριά, ρευστά υφάσματα και ρομαντική αισθητική. Άνετο και ιδανικό για γάμους σε εξωτερικό χώρο, στην παραλία ή σε κήπο." },
+  },
 };
 
 // Guide silhouette keys → landing-page slugs (only the 3 with real stock).
@@ -118,6 +138,7 @@ const GUIDE_KEY_TO_SLUG = { aline: "a-siluet", mermaid: "rusalka", ballgown: "pr
 
 function CollectionSeoContent({ lang, setRoute, goSilhouette, goMaterial, goCity }) {
   const isBg = lang === "bg";
+  const T = (bg, en, el) => (lang === "el" ? el : isBg ? bg : en);
   const faq = COLLECTION_FAQ[lang] || COLLECTION_FAQ.bg;
   const sil = SILHOUETTE_INFO[lang] || SILHOUETTE_INFO.bg;
   const [faqOpen, setFaqOpen] = useState({});
@@ -134,12 +155,10 @@ function CollectionSeoContent({ lang, setRoute, goSilhouette, goMaterial, goCity
   return (
     <section className="collection-seo" style={{ maxWidth: 820, margin: "0 auto", padding: "64px 24px 0" }}>
       <h2 style={{ fontFamily: "var(--f-display)", fontSize: "clamp(28px, 3.5vw, 42px)", fontWeight: 400, marginBottom: 12 }}>
-        {isBg ? "Булчински и сватбени рокли — наръчник по силуети" : "Wedding dresses — silhouette guide"}
+        {T("Булчински и сватбени рокли — наръчник по силуети", "Wedding dresses — silhouette guide", "Νυφικά — οδηγός για σιλουέτες")}
       </h2>
       <p style={{ fontFamily: "var(--f-serif)", fontStyle: "italic", fontSize: 15, color: "var(--ink-soft)", marginBottom: 32 }}>
-        {isBg
-          ? "Изборът на силует е първата и най-важна стъпка. Ето кратък наръчник за петте основни типа сватбени рокли, които ще намерите в нашия салон."
-          : "Choosing the right silhouette is the first and most important step. Here's a quick guide to the five main types of wedding dresses in our salon."}
+        {T("Изборът на силует е първата и най-важна стъпка. Ето кратък наръчник за петте основни типа сватбени рокли, които ще намерите в нашия салон.", "Choosing the right silhouette is the first and most important step. Here's a quick guide to the five main types of wedding dresses in our salon.", "Η επιλογή σιλουέτας είναι το πρώτο και πιο σημαντικό βήμα. Ακολουθεί ένας σύντομος οδηγός για τους πέντε βασικούς τύπους νυφικών που θα βρείτε στο κατάστημά μας στη Σόφια.")}
       </p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 20, marginBottom: 48 }}>
         {Object.entries(sil).map(([key, { name, desc }]) => {
@@ -153,12 +172,12 @@ function CollectionSeoContent({ lang, setRoute, goSilhouette, goMaterial, goCity
                   ? <a href={withLang(`/collection/silueti/${slug}`, lang)} onClick={(e) => { e.preventDefault(); goSilhouette && goSilhouette(slug); }} style={{ color: "inherit" }}>{name}</a>
                   : name}
               </h3>
-              <span style={{ fontSize: 13, color: "var(--ink-mute)" }}>{silCounts[key] || 0} {isBg ? "модела" : "styles"}</span>
+              <span style={{ fontSize: 13, color: "var(--ink-mute)" }}>{silCounts[key] || 0} {T("модела", "styles", "μοντέλα")}</span>
             </div>
             <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--ink-soft)" }}>{desc}</p>
             {hasPage && (
               <a href={withLang(`/collection/silueti/${slug}`, lang)} onClick={(e) => { e.preventDefault(); goSilhouette && goSilhouette(slug); }} style={{ fontSize: 13, color: "var(--ink-soft)", textDecoration: "underline" }}>
-                {isBg ? `Вижте роклите ${name.toLowerCase()} →` : `See ${name.toLowerCase()} dresses →`}
+                {T(`Вижте роклите ${name.toLowerCase()} →`, `See ${name.toLowerCase()} dresses →`, `Δείτε τα νυφικά «${name}» →`)}
               </a>
             )}
           </div>
@@ -168,17 +187,17 @@ function CollectionSeoContent({ lang, setRoute, goSilhouette, goMaterial, goCity
       {/* Free-tool cross-link: the quiz is a strong next step for a visitor
           still deciding, and a useful internal link into the product pages. */}
       <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-soft)", marginBottom: 40 }}>
-        {isBg ? "Не сте сигурна кой силует ви отива? " : "Not sure which silhouette suits you? "}
+        {T("Не сте сигурна кой силует ви отива? ", "Not sure which silhouette suits you? ", "Δεν είστε σίγουρη ποια σιλουέτα σας ταιριάζει; ")}
         <a href={withLang("/kviz", lang)} onClick={(e) => { e.preventDefault(); setRoute("quiz"); }} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 4 }}>
-          {isBg ? "Направете безплатния тест за булчинска рокля →" : "Take the free wedding dress quiz →"}
+          {T("Направете безплатния тест за булчинска рокля →", "Take the free wedding dress quiz →", "Κάντε το δωρεάν τεστ νυφικού →")}
         </a>
       </p>
 
       {/* Material landing pages — internal-link entry point. Mirrors the
           silhouette guide above and feeds the /collection/materii/* pages. */}
       <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-soft)", marginBottom: 40 }}>
-        {isBg ? "Разгледайте булчинските рокли и по материя: " : "Browse wedding dresses by fabric: "}
-        {[["dantela", isBg ? "дантела" : "lace"], ["tyul", isBg ? "тюл" : "tulle"], ["saten", isBg ? "сатен" : "satin"], ["mikado", isBg ? "микадо" : "mikado"]].map(([slug, label], i, arr) => (
+        {T("Разгледайте булчинските рокли и по материя: ", "Browse wedding dresses by fabric: ", "Δείτε τα νυφικά ανά ύφασμα: ")}
+        {[["dantela", T("дантела", "lace", "δαντέλα")], ["tyul", T("тюл", "tulle", "τούλι")], ["saten", T("сатен", "satin", "σατέν")], ["mikado", T("микадо", "mikado", "μικάντο")]].map(([slug, label], i, arr) => (
           <span key={slug}>
             <a href={withLang(`/collection/materii/${slug}`, lang)} onClick={(e) => { e.preventDefault(); goMaterial && goMaterial(slug); }} style={{ color: "var(--ink)", textDecoration: "underline", textUnderlineOffset: 4 }}>{label}</a>{i < arr.length - 1 ? " · " : ""}
           </span>
@@ -200,12 +219,10 @@ function CollectionSeoContent({ lang, setRoute, goSilhouette, goMaterial, goCity
       )}
 
       <h2 style={{ fontFamily: "var(--f-display)", fontSize: "clamp(24px, 3vw, 36px)", fontWeight: 400, marginBottom: 12 }}>
-        {isBg ? "Цени на булчинските рокли" : "Wedding dress prices"}
+        {T("Цени на булчинските рокли", "Wedding dress prices", "Τιμές νυφικών")}
       </h2>
       <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-soft)", marginBottom: 24 }}>
-        {isBg
-          ? "Цените в Арети зависят от колекцията и сложността на изработката. Всички рокли са оригинални Demetrios — с международна гаранция за качество. В цената е включена консултация и една безплатна корекция."
-          : "Prices at Areti depend on the collection and craftsmanship. All dresses are original Demetrios with an international quality guarantee. A consultation and one free alteration are included."}
+        {T("Цените в Арети зависят от колекцията и сложността на изработката. Всички рокли са оригинални Demetrios — с международна гаранция за качество. В цената е включена консултация и една безплатна корекция.", "Prices at Areti depend on the collection and craftsmanship. All dresses are original Demetrios with an international quality guarantee. A consultation and one free alteration are included.", "Οι τιμές στην Areti εξαρτώνται από τη συλλογή και την κατασκευή. Όλα τα νυφικά είναι αυθεντικά Demetrios με διεθνή εγγύηση ποιότητας. Η συμβουλευτική και μία δωρεάν μεταποίηση περιλαμβάνονται στην τιμή.")}
       </p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 16, marginBottom: 48 }}>
         {[
@@ -222,37 +239,39 @@ function CollectionSeoContent({ lang, setRoute, goSilhouette, goMaterial, goCity
       </div>
 
       <h2 style={{ fontFamily: "var(--f-display)", fontSize: "clamp(24px, 3vw, 36px)", fontWeight: 400, marginBottom: 12 }}>
-        {isBg ? "Как да изберете сватбена рокля" : "How to choose a wedding dress"}
+        {T("Как да изберете сватбена рокля", "How to choose a wedding dress", "Πώς να επιλέξετε νυφικό")}
       </h2>
       <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-soft)", marginBottom: 12 }}>
-        {isBg
-          ? "Изборът на сватбена рокля е едно от най-вълнуващите решения преди сватбата. Препоръчваме да започнете 8–12 месеца предварително — така имате достатъчно време за поръчка по ваш размер и корекции. Запишете се за проба и нашият стилист ще подбере модели, подходящи за вашата фигура, стил и бюджет."
-          : "Choosing a wedding dress is one of the most exciting decisions before the wedding. We recommend starting 8–12 months ahead — this gives enough time for custom orders and alterations. Book a fitting and our stylist will select dresses suited to your figure, style and budget."}
+        {T("Изборът на сватбена рокля е едно от най-вълнуващите решения преди сватбата. Препоръчваме да започнете 8–12 месеца предварително — така имате достатъчно време за поръчка по ваш размер и корекции. Запишете се за проба и нашият стилист ще подбере модели, подходящи за вашата фигура, стил и бюджет.", "Choosing a wedding dress is one of the most exciting decisions before the wedding. We recommend starting 8–12 months ahead — this gives enough time for custom orders and alterations. Book a fitting and our stylist will select dresses suited to your figure, style and budget.", "Η επιλογή του νυφικού είναι μία από τις πιο συναρπαστικές αποφάσεις πριν από τον γάμο. Προτείνουμε να ξεκινήσετε 8–12 μήνες νωρίτερα — έτσι υπάρχει αρκετός χρόνος για παραγγελία στο μέγεθός σας και για μεταποιήσεις. Κλείστε ραντεβού για δοκιμή και η στυλίστριά μας θα επιλέξει μοντέλα που ταιριάζουν στη σιλουέτα, το στυλ και τον προϋπολογισμό σας.")}
       </p>
       <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-soft)", marginBottom: 12 }}>
-        {isBg
-          ? "В Арети разполагаме с над 100 булчински и сватбени рокли на място в 5 силуета и от 4 колекции на Demetrios. Можете да пробвате неограничен брой модели. Нашата шивачка Кети извършва всички корекции на място — от промяна на дължината до пълна промяна на деколтето."
-          : "At Areti we have over 100 wedding dresses on-site in 5 silhouettes from 4 Demetrios collections. You can try an unlimited number of styles. Our seamstress Keti handles all alterations in-house — from hemming to full neckline modifications."}
+        {T("В Арети разполагаме с над 100 булчински и сватбени рокли на място в 5 силуета и от 4 колекции на Demetrios. Можете да пробвате неограничен брой модели. Нашата шивачка Кети извършва всички корекции на място — от промяна на дължината до пълна промяна на деколтето.", "At Areti we have over 100 wedding dresses on-site in 5 silhouettes from 4 Demetrios collections. You can try an unlimited number of styles. Our seamstress Keti handles all alterations in-house — from hemming to full neckline modifications.", "Στην Areti έχουμε πάνω από 100 νυφικά στο κατάστημα, σε 5 σιλουέτες από 4 συλλογές Demetrios. Μπορείτε να δοκιμάσετε απεριόριστο αριθμό μοντέλων. Η μοδίστρα μας, η Κέτι, κάνει όλες τις μεταποιήσεις επί τόπου — από το κόντεμα μέχρι την πλήρη αλλαγή ντεκολτέ.")}
       </p>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
         <button className="btn btn-solid" onClick={() => setRoute("booking")}>
-          {isBg ? "Запази час за проба →" : "Book a fitting →"}
+          {T("Запази час за проба →", "Book a fitting →", "Κλείστε ραντεβού για δοκιμή →")}
         </button>
       </div>
       <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 48, fontSize: 14 }}>
-        <a href={blogHref("svatbeni-rokli-kak-da-namerite-perfektnata", lang)} onClick={e => { e.preventDefault(); setRoute("blog/svatbeni-rokli-kak-da-namerite-perfektnata"); }} style={{ color: "var(--ink-soft)" }}>
-          {isBg ? "Пълен наръчник за избор →" : "Full buying guide →"}
-        </a>
-        <a href={blogHref("bulchinski-rokli-tseni-2026", lang)} onClick={e => { e.preventDefault(); setRoute("blog/bulchinski-rokli-tseni-2026"); }} style={{ color: "var(--ink-soft)" }}>
-          {isBg ? "Цени 2026 →" : "Prices 2026 →"}
-        </a>
-        <a href={blogHref("bulchinska-roklia-silueti-narachnik", lang)} onClick={e => { e.preventDefault(); setRoute("blog/bulchinska-roklia-silueti-narachnik"); }} style={{ color: "var(--ink-soft)" }}>
-          {isBg ? "Наръчник по силуети →" : "Silhouette guide →"}
-        </a>
+        {/* Greek readers get links to the posts that exist in Greek; the
+            bg/en guides below have no /el twin and would drop them onto
+            a Bulgarian page. */}
+        {(lang === "el"
+          ? [["dostapni-bulchinski-rokli-sofia", "Οικονομικά νυφικά στη Σόφια →"],
+             ["koya-kolektsia-demetrios-da-izberete", "Ποια συλλογή Demetrios να διαλέξετε →"],
+             ["bulchinski-rokli-tendentsii-2027", "Τάσεις νυφικών 2027 →"]]
+          : [["svatbeni-rokli-kak-da-namerite-perfektnata", isBg ? "Пълен наръчник за избор →" : "Full buying guide →"],
+             ["bulchinski-rokli-tseni-2026", isBg ? "Цени 2026 →" : "Prices 2026 →"],
+             ["bulchinska-roklia-silueti-narachnik", isBg ? "Наръчник по силуети →" : "Silhouette guide →"]]
+        ).map(([slug, label]) => (
+          <a key={slug} href={blogHref(slug, lang)} onClick={e => { e.preventDefault(); setRoute(`blog/${slug}`); }} style={{ color: "var(--ink-soft)" }}>
+            {label}
+          </a>
+        ))}
       </div>
 
       <h2 style={{ fontFamily: "var(--f-display)", fontSize: "clamp(24px, 3vw, 36px)", fontWeight: 400, marginBottom: 20 }}>
-        {isBg ? "Често задавани въпроси" : "Frequently asked questions"}
+        {T("Често задавани въпроси", "Frequently asked questions", "Συχνές ερωτήσεις")}
       </h2>
       <div style={{ borderTop: "1px solid var(--rule)" }}>
         {faq.map((item, i) => (
@@ -293,10 +312,18 @@ const SUB_COLLECTION_SEO = {
     destination: { heading: "Destination Romance Wedding Dresses", price: "€1,200 – €2,000", text: "Destination Romance is designed for destination weddings — beach, garden or outdoor. Lightweight fabrics, short trains and boho aesthetics. Comfortable and beautiful gowns that travel easily.", blogSlug: "svatbeni-rokli-kak-da-namerite-perfektnata", blogLabel: "How to find the perfect wedding dress →" },
     evening: { heading: "Evening, Prom & Formal Dresses in Sofia", price: "on request", text: "Beyond wedding gowns, Areti offers formal evening dresses for special occasions — proms, wedding guests, christenings and cocktail parties. Elegant prom and ball dresses in Sofia with a wide selection of silhouettes, colours and fabrics. Book a fitting and our stylist will help you find the perfect dress for your event.", blogSlug: "abiturientski-balni-rokli-sofia", blogLabel: "How to choose a prom dress →" },
   },
+  el: {
+    cosmobella: { heading: "Νυφικά Cosmobella", price: "1.000 – 1.800 €", text: "Η Cosmobella είναι η πιο προσιτή σειρά της Demetrios — ρομαντικές σιλουέτες με φλοράλ απλικέ, διάφανα ντεκολτέ και λεπτές τιράντες. Ιδανική για νύφες που ζητούν ποιότητα και κομψότητα σε λογική τιμή. Όλα τα νυφικά είναι αυθεντικά, με διεθνή εγγύηση.", blogSlug: "dostapni-bulchinski-rokli-sofia", blogLabel: "Οικονομικά νυφικά στη Σόφια →" },
+    demetrios: { heading: "Νυφικά Demetrios", price: "1.500 – 2.800 €", text: "Η βασική συλλογή Demetrios καλύπτει όλο το φάσμα σιλουετών — γραμμή Α, γοργόνα και πριγκίπισσα. Σύγχρονα σχέδια με δαντέλα, κέντημα και τούλι με χάντρες. Η κορυφαία σειρά του οίκου, με πάνω από 40 χρόνια παράδοση στο νυφικό.", blogSlug: "koya-kolektsia-demetrios-da-izberete", blogLabel: "Συγκρίνετε τις τέσσερις συλλογές →" },
+    platinum: { heading: "Πολυτελή νυφικά Demetrios Platinum", price: "2.500 – 4.000 €", text: "Η Demetrios Platinum είναι η αποκλειστική σειρά για νύφες που δεν κάνουν συμβιβασμούς. Κρύσταλλα Swarovski τοποθετημένα στο χέρι, πέρλες και πολυτελείς ευρωπαϊκές δαντέλες. Κάθε νυφικό απαιτεί πάνω από 200 ώρες χειροποίητης δουλειάς.", blogSlug: "koya-kolektsia-demetrios-da-izberete", blogLabel: "Συγκρίνετε τις τέσσερις συλλογές →" },
+    destination: { heading: "Νυφικά Destination Romance", price: "1.200 – 2.000 €", text: "Η Destination Romance δημιουργήθηκε για γάμους σε προορισμό — στην παραλία, σε κήπο ή σε εξωτερικό χώρο. Ελαφριά υφάσματα, κοντές ουρές και boho αισθητική. Άνετα και όμορφα νυφικά που ταξιδεύουν εύκολα.", blogSlug: "bulchinski-rokli-tendentsii-2027", blogLabel: "Τάσεις νυφικών 2027 →" },
+    evening: { heading: "Βραδινά και επίσημα φορέματα στη Σόφια", price: "κατόπιν ερώτησης", text: "Εκτός από νυφικά, η Areti προσφέρει επίσημα βραδινά φορέματα για ξεχωριστές περιστάσεις — χορό αποφοίτησης, γάμο ως καλεσμένη, βάφτιση ή κοκτέιλ. Μεγάλη ποικιλία σε σιλουέτες, χρώματα και υφάσματα. Κλείστε ραντεβού και η στυλίστριά μας θα σας βοηθήσει να βρείτε το ιδανικό φόρεμα." },
+  },
 };
 
 function SubCollectionSeo({ lang, setRoute, colId }) {
   const isBg = lang === "bg";
+  const T = (bg, en, el) => (lang === "el" ? el : isBg ? bg : en);
   const info = (SUB_COLLECTION_SEO[lang] || SUB_COLLECTION_SEO.bg)[colId];
   if (!info) return null;
   const count = DRESSES.filter(d => d.collection === colId).length;
@@ -308,16 +335,16 @@ function SubCollectionSeo({ lang, setRoute, colId }) {
       </h2>
       <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-soft)", marginBottom: 16 }}>{info.text}</p>
       <div style={{ display: "flex", gap: 24, flexWrap: "wrap", marginBottom: 24, fontSize: 14, color: "var(--ink-mute)" }}>
-        <span>{isBg ? `${count} модела в салона` : `${count} styles in store`}</span>
-        <span>{isBg ? `Цени: ${info.price}` : `Prices: ${info.price}`}</span>
-        <span>{isBg ? "Проба и безплатна корекция" : "Fitting & free alteration"}</span>
+        <span>{T(`${count} модела в салона`, `${count} styles in store`, `${count} μοντέλα στο κατάστημα`)}</span>
+        <span>{T(`Цени: ${info.price}`, `Prices: ${info.price}`, `Τιμές: ${info.price}`)}</span>
+        <span>{T("Проба и безплатна корекция", "Fitting & free alteration", "Δοκιμή και δωρεάν μεταποίηση")}</span>
       </div>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         <button className="btn btn-solid" onClick={() => setRoute("booking")}>
-          {isBg ? "Запази проба →" : "Book a fitting →"}
+          {T("Запази проба →", "Book a fitting →", "Κλείστε ραντεβού για δοκιμή →")}
         </button>
         <button className="btn" onClick={() => setRoute("collection")}>
-          {isBg ? "Всички колекции" : "All collections"}
+          {T("Всички колекции", "All collections", "Όλες οι συλλογές")}
         </button>
       </div>
       {info.blogSlug && (

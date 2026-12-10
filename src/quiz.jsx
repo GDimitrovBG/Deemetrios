@@ -23,9 +23,9 @@ import { withLang } from './router';
 
 // Bulgarian keys (they match the data), with English display labels.
 const SILHOUETTES = [
-  { key: 'А-силует', slug: 'a-siluet',  en: 'A-line' },
-  { key: 'Русалка',  slug: 'rusalka',   en: 'Mermaid' },
-  { key: 'Принцеса', slug: 'printsesa', en: 'Ball gown' },
+  { key: 'А-силует', slug: 'a-siluet',  en: 'A-line', el: 'γραμμή Α' },
+  { key: 'Русалка',  slug: 'rusalka',   en: 'Mermaid', el: 'γοργόνα' },
+  { key: 'Принцеса', slug: 'printsesa', en: 'Ball gown', el: 'πριγκίπισσα' },
 ];
 
 // Each option carries the scoring weights it contributes. Keeping the weights
@@ -35,56 +35,61 @@ const QUESTIONS = [
     id: 'silhouette',
     q_bg: 'Кой силует те привлича най-много?',
     q_en: 'Which silhouette draws you in most?',
+    q_el: 'Ποια σιλουέτα σας τραβάει περισσότερο;',
     opts: [
-      { v: 'А-силует', bg: 'А-силует — универсален и елегантен', en: 'A-line — versatile and elegant' },
-      { v: 'Русалка',  bg: 'Русалка — подчертава извивките',      en: 'Mermaid — accentuates curves' },
-      { v: 'Принцеса', bg: 'Принцеса — обемна, приказна пола',    en: 'Ball gown — full, fairy-tale skirt' },
-      { v: '',         bg: 'Още не съм решила',                   en: 'I haven\'t decided yet' },
+      { v: 'А-силует', bg: 'А-силует — универсален и елегантен', en: 'A-line — versatile and elegant', el: 'Γραμμή Α — ευέλικτη και κομψή' },
+      { v: 'Русалка',  bg: 'Русалка — подчертава извивките',      en: 'Mermaid — accentuates curves', el: 'Γοργόνα — τονίζει τις καμπύλες' },
+      { v: 'Принцеса', bg: 'Принцеса — обемна, приказна пола',    en: 'Ball gown — full, fairy-tale skirt', el: 'Πριγκίπισσα — πλούσια, παραμυθένια φούστα' },
+      { v: '',         bg: 'Още не съм решила',                   en: 'I haven\'t decided yet', el: 'Δεν έχω αποφασίσει ακόμη' },
     ],
   },
   {
     id: 'venue',
     q_bg: 'Каква ще бъде церемонията?',
     q_en: 'What kind of ceremony are you planning?',
+    q_el: 'Τι τελετή σχεδιάζετε;',
     opts: [
-      { v: 'church',      bg: 'Църковна или класическа в зала', en: 'Church or classic venue' },
-      { v: 'outdoor',     bg: 'Изнесена на открито',            en: 'Outdoor ceremony' },
-      { v: 'destination', bg: 'На плаж или в чужбина',          en: 'Beach or destination wedding' },
-      { v: 'intimate',    bg: 'Камерна, с най-близките',        en: 'Intimate, close family only' },
+      { v: 'church',      bg: 'Църковна или класическа в зала', en: 'Church or classic venue', el: 'Εκκλησία ή κλασική αίθουσα' },
+      { v: 'outdoor',     bg: 'Изнесена на открито',            en: 'Outdoor ceremony', el: 'Σε εξωτερικό χώρο' },
+      { v: 'destination', bg: 'На плаж или в чужбина',          en: 'Beach or destination wedding', el: 'Σε παραλία ή στο εξωτερικό' },
+      { v: 'intimate',    bg: 'Камерна, с най-близките',        en: 'Intimate, close family only', el: 'Μικρή, μόνο με τους πιο κοντινούς' },
     ],
   },
   {
     id: 'fabric',
     q_bg: 'Коя материя ти допада?',
     q_en: 'Which fabric speaks to you?',
+    q_el: 'Ποιο ύφασμα σας αρέσει;',
     opts: [
-      { v: 'lace',       bg: 'Дантела — романтична и класическа', en: 'Lace — romantic and classic' },
-      { v: 'tulle',      bg: 'Тюл — лек и въздушен',              en: 'Tulle — light and airy' },
-      { v: 'satin',      bg: 'Сатен или микадо — гладък разкош',  en: 'Satin or mikado — smooth luxury' },
-      { v: 'beading',    bg: 'Бродерия и мъниста — блясък',       en: 'Embroidery and beading — sparkle' },
-      { v: '',           bg: 'Нямам предпочитание',               en: 'No preference' },
+      { v: 'lace',       bg: 'Дантела — романтична и класическа', en: 'Lace — romantic and classic', el: 'Δαντέλα — ρομαντική και κλασική' },
+      { v: 'tulle',      bg: 'Тюл — лек и въздушен',              en: 'Tulle — light and airy', el: 'Τούλι — ελαφρύ και αέρινο' },
+      { v: 'satin',      bg: 'Сатен или микадо — гладък разкош',  en: 'Satin or mikado — smooth luxury', el: 'Σατέν ή μικάντο — λεία πολυτέλεια' },
+      { v: 'beading',    bg: 'Бродерия и мъниста — блясък',       en: 'Embroidery and beading — sparkle', el: 'Κέντημα και χάντρες — λάμψη' },
+      { v: '',           bg: 'Нямам предпочитание',               en: 'No preference', el: 'Δεν έχω προτίμηση' },
     ],
   },
   {
     id: 'budget',
     q_bg: 'Какъв бюджет предвиждаш за роклята?',
     q_en: 'What budget do you have in mind?',
+    q_el: 'Τι προϋπολογισμό έχετε για το νυφικό;',
     opts: [
-      { v: 'low',  bg: 'До 1 500 €',        en: 'Up to €1,500' },
-      { v: 'mid',  bg: '1 500 – 2 500 €',   en: '€1,500 – €2,500' },
-      { v: 'high', bg: 'Над 2 500 €',       en: 'Over €2,500' },
-      { v: '',     bg: 'Още не съм сигурна', en: 'Not sure yet' },
+      { v: 'low',  bg: 'До 1 500 €',        en: 'Up to €1,500', el: 'Έως 1.500 €' },
+      { v: 'mid',  bg: '1 500 – 2 500 €',   en: '€1,500 – €2,500', el: '1.500 – 2.500 €' },
+      { v: 'high', bg: 'Над 2 500 €',       en: 'Over €2,500', el: 'Πάνω από 2.500 €' },
+      { v: '',     bg: 'Още не съм сигурна', en: 'Not sure yet', el: 'Δεν είμαι σίγουρη ακόμη' },
     ],
   },
   {
     id: 'mood',
     q_bg: 'Какво усещане искаш да оставиш?',
     q_en: 'What impression do you want to leave?',
+    q_el: 'Τι εντύπωση θέλετε να αφήσετε;',
     opts: [
-      { v: 'classic',   bg: 'Класическа елегантност',   en: 'Classic elegance' },
-      { v: 'drama',     bg: 'Драматична и запомняща се', en: 'Dramatic and memorable' },
-      { v: 'romantic',  bg: 'Романтична и нежна',        en: 'Romantic and soft' },
-      { v: 'minimal',   bg: 'Изчистена и модерна',       en: 'Clean and modern' },
+      { v: 'classic',   bg: 'Класическа елегантност',   en: 'Classic elegance', el: 'Κλασική κομψότητα' },
+      { v: 'drama',     bg: 'Драматична и запомняща се', en: 'Dramatic and memorable', el: 'Δραματική και αξέχαστη' },
+      { v: 'romantic',  bg: 'Романтична и нежна',        en: 'Romantic and soft', el: 'Ρομαντική και τρυφερή' },
+      { v: 'minimal',   bg: 'Изчистена и модерна',       en: 'Clean and modern', el: 'Λιτή και μοντέρνα' },
     ],
   },
 ];
@@ -142,10 +147,15 @@ const QUIZ_FAQ = {
     { q: 'How far in advance should I choose my dress?', a: 'We recommend 8–12 months before the wedding. A Demetrios order takes 3–4 months, plus 1–2 months for alterations. On shorter timelines we have in-stock styles that can be altered in 2–3 weeks.' },
     { q: 'How much does a wedding dress cost at Areti?', a: 'Prices range from €1,000 to €4,000 by collection: Cosmobella €1,000–1,800, Destination Romance €1,200–2,000, Demetrios €1,500–2,800 and Demetrios Platinum €2,500–4,000.' },
   ],
+  el: [
+    { q: 'Πώς να επιλέξω νυφικό ανάλογα με τη σιλουέτα μου;', a: 'Ξεκινήστε από τη σιλουέτα. Η γραμμή Α είναι η πιο ευέλικτη και κολακεύει σχεδόν κάθε σωματότυπο. Η γοργόνα τονίζει τις καμπύλες. Η πριγκίπισσα τονίζει τη μέση και δίνει παραμυθένιο όγκο. Στο κατάστημα μπορείτε να δοκιμάσετε και τις τρεις για να νιώσετε τη διαφορά.' },
+    { q: 'Πόσο νωρίς πριν από τον γάμο να επιλέξω νυφικό;', a: 'Προτείνουμε 8–12 μήνες πριν από τον γάμο. Η παραγγελία από τη Demetrios διαρκεί 3–4 μήνες, συν 1–2 μήνες για μεταποιήσεις. Αν ο χρόνος είναι λιγότερος, έχουμε μοντέλα σε απόθεμα που μεταποιούνται σε 2–3 εβδομάδες.' },
+    { q: 'Πόσο κοστίζει ένα νυφικό στην Areti;', a: 'Οι τιμές είναι από 1.000 έως 4.000 € ανάλογα με τη συλλογή: Cosmobella 1.000–1.800 €, Destination Romance 1.200–2.000 €, Demetrios 1.500–2.800 € και Demetrios Platinum 2.500–4.000 €.' },
+  ],
 };
-
 function QuizPage({ lang, setRoute, goProduct, goSilhouette, favorites = [], toggleFavorite }) {
-  const isBg = lang !== 'en';
+  const isBg = lang === 'bg';
+  const T = (bg, en, el) => (lang === 'el' ? el : isBg ? bg : en);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState({});
   const [done, setDone] = useState(false);
@@ -163,15 +173,15 @@ function QuizPage({ lang, setRoute, goProduct, goSilhouette, favorites = [], tog
     }[lang],
     url: '/kviz',
     lang,
-    keywords: isBg
-      ? 'как да избера булчинска рокля, булчинска рокля според фигурата, коя рокля ми отива, тест булчинска рокля'
-      : 'how to choose a wedding dress, wedding dress for body type, bridal quiz',
+    keywords: T('как да избера булчинска рокля, булчинска рокля според фигурата, коя рокля ми отива, тест булчинска рокля',
+      'how to choose a wedding dress, wedding dress for body type, bridal quiz',
+      'πώς να επιλέξω νυφικό, νυφικό ανάλογα με τη σιλουέτα, τεστ νυφικού'),
     jsonLd: { '@graph': [
       breadcrumbSchema([
-        { name: isBg ? 'Начало' : 'Home', url: '/' },
-        { name: isBg ? 'Тест за рокля' : 'Dress quiz', url: '/kviz' },
+        { name: T('Начало', 'Home', 'Αρχική'), url: '/' },
+        { name: T('Тест за рокля', 'Dress quiz', 'Τεστ νυφικού'), url: '/kviz' },
       ]),
-      faqSchema(QUIZ_FAQ[isBg ? 'bg' : 'en']),
+      faqSchema((QUIZ_FAQ[lang] || QUIZ_FAQ.bg)),
     ]},
     jsonLdId: 'quiz',
   });
@@ -196,15 +206,15 @@ function QuizPage({ lang, setRoute, goProduct, goSilhouette, favorites = [], tog
       <div className="collection-head">
         <div>
           <div className="t-eyebrow" style={{ marginBottom: 24 }}>
-            {isBg ? 'Начало / Тест за рокля' : 'Home / Dress quiz'}
+            {T('Начало / Тест за рокля', 'Home / Dress quiz', 'Αρχική / Τεστ νυφικού')}
           </div>
           <h1>
-            {isBg ? <>Коя булчинска рокля <em>ти отива?</em></> : <>Which wedding dress <em>suits you?</em></>}
+            {T(<>Коя булчинска рокля <em>ти отива?</em></>, <>Which wedding dress <em>suits you?</em></>, <>Ποιο νυφικό <em>σας ταιριάζει;</em></>)}
           </h1>
           <p className="collection-intro">
-            {isBg
-              ? 'Отговорете на 5 кратки въпроса за силует, церемония, материя и бюджет — и ще ви покажем кои модели Demetrios от нашия салон в София подхождат най-добре. Тестът е безплатен и не изисква регистрация.'
-              : 'Answer 5 short questions about silhouette, ceremony, fabric and budget — and we will show which Demetrios styles from our Sofia salon suit you best. Free, no sign-up needed.'}
+            {T('Отговорете на 5 кратки въпроса за силует, церемония, материя и бюджет — и ще ви покажем кои модели Demetrios от нашия салон в София подхождат най-добре. Тестът е безплатен и не изисква регистрация.',
+              'Answer 5 short questions about silhouette, ceremony, fabric and budget — and we will show which Demetrios styles from our Sofia salon suit you best. Free, no sign-up needed.',
+              'Απαντήστε σε 5 σύντομες ερωτήσεις για σιλουέτα, τελετή, ύφασμα και προϋπολογισμό — και θα σας δείξουμε ποια μοντέλα Demetrios από το κατάστημά μας στη Σόφια σας ταιριάζουν καλύτερα. Το τεστ είναι δωρεάν και δεν χρειάζεται εγγραφή.')}
           </p>
         </div>
       </div>
@@ -213,20 +223,20 @@ function QuizPage({ lang, setRoute, goProduct, goSilhouette, favorites = [], tog
         {!done && (
           <div className="quiz-card">
             <div className="quiz-progress">
-              {isBg ? `Въпрос ${step + 1} от ${QUESTIONS.length}` : `Question ${step + 1} of ${QUESTIONS.length}`}
+              {T(`Въпрос ${step + 1} от ${QUESTIONS.length}`, `Question ${step + 1} of ${QUESTIONS.length}`, `Ερώτηση ${step + 1} από ${QUESTIONS.length}`)}
               <span className="quiz-bar"><span style={{ width: `${((step) / QUESTIONS.length) * 100}%` }} /></span>
             </div>
-            <h2 className="quiz-q">{isBg ? q.q_bg : q.q_en}</h2>
+            <h2 className="quiz-q">{T(q.q_bg, q.q_en, q.q_el)}</h2>
             <div className="quiz-opts">
               {q.opts.map(o => (
                 <button key={o.bg} className="quiz-opt" onClick={() => choose(q.id, o.v)}>
-                  {isBg ? o.bg : o.en}
+                  {T(o.bg, o.en, o.el)}
                 </button>
               ))}
             </div>
             {step > 0 && (
               <button className="btn btn-link quiz-back" onClick={() => setStep(step - 1)}>
-                ← {isBg ? 'Назад' : 'Back'}
+                ← {T('Назад', 'Back', 'Πίσω')}
               </button>
             )}
           </div>
@@ -235,12 +245,12 @@ function QuizPage({ lang, setRoute, goProduct, goSilhouette, favorites = [], tog
         {done && (
           <div className="quiz-results">
             <div className="sec-head" style={{ marginBottom: 32 }}>
-              <h2>{isBg ? <>Вашите <em>рокли</em></> : <>Your <em>matches</em></>}</h2>
+              <h2>{T(<>Вашите <em>рокли</em></>, <>Your <em>matches</em></>, <>Τα νυφικά <em>σας</em></>)}</h2>
             </div>
             <p className="collection-intro" style={{ marginBottom: 40 }}>
-              {isBg
-                ? 'Ето моделите, които най-добре отговарят на вашите отговори. Запазете час и ги пробвайте на живо — в салона можете да пробвате неограничен брой рокли.'
-                : 'These styles best match your answers. Book a fitting and try them on — you can try as many dresses as you like in the salon.'}
+              {T('Ето моделите, които най-добре отговарят на вашите отговори. Запазете час и ги пробвайте на живо — в салона можете да пробвате неограничен брой рокли.',
+                'These styles best match your answers. Book a fitting and try them on — you can try as many dresses as you like in the salon.',
+                'Αυτά είναι τα μοντέλα που ταιριάζουν καλύτερα στις απαντήσεις σας. Κλείστε ραντεβού και δοκιμάστε τα από κοντά — στο κατάστημα μπορείτε να δοκιμάσετε όσα νυφικά θέλετε.')}
             </p>
             <div className="dress-grid">
               {matches.map(d => (
@@ -256,10 +266,10 @@ function QuizPage({ lang, setRoute, goProduct, goSilhouette, favorites = [], tog
             </div>
             <div className="quiz-cta">
               <button className="btn btn-solid" onClick={() => setRoute('booking')}>
-                {isBg ? 'Запази час за проба' : 'Book a fitting'} →
+                {T('Запази час за проба', 'Book a fitting', 'Κλείστε ραντεβού για δοκιμή')} →
               </button>
               <button className="btn" onClick={restart}>
-                {isBg ? 'Повтори теста' : 'Retake quiz'}
+                {T('Повтори теста', 'Retake quiz', 'Κάντε ξανά το τεστ')}
               </button>
             </div>
           </div>
@@ -269,49 +279,49 @@ function QuizPage({ lang, setRoute, goProduct, goSilhouette, favorites = [], tog
             Google (the quiz itself is interactive and invisible to crawlers)
             and links out to the silhouette + collection landing pages. */}
         <div className="quiz-seo">
-          <h2>{isBg ? 'Силуетите накратко' : 'The silhouettes at a glance'}</h2>
+          <h2>{T('Силуетите накратко', 'The silhouettes at a glance', 'Οι σιλουέτες με μια ματιά')}</h2>
           <div className="quiz-sil-grid">
-            {SILHOUETTES.map(({ key: s, slug, en }) => {
+            {SILHOUETTES.map(({ key: s, slug, en, el }) => {
               const n = DRESSES.filter(d => d.silhouette === s).length;
               const text = {
-                'А-силует': isBg
-                  ? 'Прилепнал корсаж, който плавно се разширява от талията. Най-универсалният силует — подхожда на почти всяка фигура.'
-                  : 'A fitted bodice flowing out gently from the waist. The most versatile silhouette, flattering on almost every figure.',
-                'Русалка': isBg
-                  ? 'Приляга плътно до коляното и се разтваря в ефектен шлейф. За булки, които искат да подчертаят извивките си.'
-                  : 'Fitted to the knee then opening into a striking train. For brides who want to accentuate their curves.',
-                'Принцеса': isBg
-                  ? 'Прилепнал корсет и пищна, обемна пола. Класическата приказна визия за тържествена сватба.'
-                  : 'A fitted corset with a full, voluminous skirt. The classic fairy-tale look for a grand wedding.',
+                'А-силует': T('Прилепнал корсаж, който плавно се разширява от талията. Най-универсалният силует — подхожда на почти всяка фигура.',
+                  'A fitted bodice flowing out gently from the waist. The most versatile silhouette, flattering on almost every figure.',
+                  'Εφαρμοστό μπούστο που ανοίγει απαλά από τη μέση. Η πιο ευέλικτη σιλουέτα — κολακεύει σχεδόν κάθε σωματότυπο.'),
+                'Русалка': T('Приляга плътно до коляното и се разтваря в ефектен шлейф. За булки, които искат да подчертаят извивките си.',
+                  'Fitted to the knee then opening into a striking train. For brides who want to accentuate their curves.',
+                  'Εφαρμόζει μέχρι το γόνατο και ανοίγει σε μια εντυπωσιακή ουρά. Για νύφες που θέλουν να τονίσουν τις καμπύλες τους.'),
+                'Принцеса': T('Прилепнал корсет и пищна, обемна пола. Класическата приказна визия за тържествена сватба.',
+                  'A fitted corset with a full, voluminous skirt. The classic fairy-tale look for a grand wedding.',
+                  'Εφαρμοστός κορσές και πλούσια, ογκώδης φούστα. Η κλασική παραμυθένια εμφάνιση για έναν επίσημο γάμο.'),
               }[s];
               return (
                 <div key={s} className="quiz-sil">
                   <h3>
                     <a href={withLang(`/collection/silueti/${slug}`, lang)} onClick={(e) => { e.preventDefault(); goSilhouette && goSilhouette(slug); }}>
-                      {isBg ? `Булчински рокли ${s.toLowerCase()}` : `${en} wedding dresses`}
+                      {T(`Булчински рокли ${s.toLowerCase()}`, `${en} wedding dresses`, `Νυφικά ${el}`)}
                     </a>
                   </h3>
                   <p>{text}</p>
-                  <span className="quiz-sil-count">{n} {isBg ? 'модела' : 'styles'}</span>
+                  <span className="quiz-sil-count">{n} {T('модела', 'styles', 'μοντέλα')}</span>
                 </div>
               );
             })}
           </div>
 
-          <h2 style={{ marginTop: 56 }}>{isBg ? 'Разгледайте по колекция' : 'Browse by collection'}</h2>
+          <h2 style={{ marginTop: 56 }}>{T('Разгледайте по колекция', 'Browse by collection', 'Δείτε ανά συλλογή')}</h2>
           <ul className="quiz-coll-links">
             {COLLECTIONS.filter(c => c.id !== 'evening').map(c => (
               <li key={c.id}>
                 <a href={withLang(`/collection/${c.id}`, lang)} onClick={(e) => { e.preventDefault(); setRoute('collection'); }}>
-                  {isBg ? `Булчински рокли ${c.label}` : `${c.label} wedding dresses`}
+                  {T(`Булчински рокли ${c.label}`, `${c.label} wedding dresses`, `Νυφικά ${c.label}`)}
                 </a>
               </li>
             ))}
           </ul>
 
-          <h2 style={{ marginTop: 56 }}>{isBg ? 'Често задавани въпроси' : 'Frequently asked questions'}</h2>
+          <h2 style={{ marginTop: 56 }}>{T('Често задавани въпроси', 'Frequently asked questions', 'Συχνές ερωτήσεις')}</h2>
           <div className="quiz-faq">
-            {QUIZ_FAQ[isBg ? 'bg' : 'en'].map(({ q: question, a }) => (
+            {(QUIZ_FAQ[lang] || QUIZ_FAQ.bg).map(({ q: question, a }) => (
               <details key={question} {...(isPrerender ? { open: true } : {})}>
                 <summary>{question}</summary>
                 <p>{a}</p>
