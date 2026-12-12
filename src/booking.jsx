@@ -6,6 +6,9 @@ import { faqSchema } from './seo-helpers';
 import { createBooking } from './api';
 import { getAttributionPayload } from './attribution';
 
+// Intl locale per site language (dates in the booking calendar and summary).
+const LOCALE = { bg: "bg-BG", en: "en-GB", el: "el-GR" };
+
 // =====================================================
 //  BOOKING — 4-step reservation flow
 // =====================================================
@@ -123,7 +126,14 @@ function Step3Date({ t, data, setData, lang }) {
   const today = new Date();
   const [monthOffset, setMonthOffset] = useState(0);
   const focusDate = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1);
-  const monthNames = ["Януари", "Февруари", "Март", "Април", "Май", "Юни", "Юли", "Август", "Септември", "Октомври", "Ноември", "Декември"];
+  // The calendar used hard-coded Bulgarian month/day names, so /en and /el
+  // visitors saw "Януари", "Пн Вт Ср" and "‹ Назад". Let Intl name them.
+  const loc = LOCALE[lang] || LOCALE.bg;
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  // Month taken from a month+year format: Greek gives the nominative there
+  // ("Ιανουάριος"); the bare { month } form is genitive ("Ιανουαρίου").
+  const monthLabel = cap(new Intl.DateTimeFormat(loc, { month: "long", year: "numeric" }).formatToParts(focusDate).find(p => p.type === "month").value);
+  const dowLabels = [0, 1, 2, 3, 4, 5, 6].map(i => cap(new Date(2024, 0, 1 + i).toLocaleDateString(loc, { weekday: "short" }))); // 1 Jan 2024 is a Monday
 
   const firstDay = new Date(focusDate.getFullYear(), focusDate.getMonth(), 1);
   const lastDay = new Date(focusDate.getFullYear(), focusDate.getMonth() + 1, 0);
@@ -148,17 +158,8 @@ function Step3Date({ t, data, setData, lang }) {
   };
   const setDate = (d) => {
     if (isPast(d) || isSunday(d)) return;
-    setData({ ...data, date: new Date(focusDate.getFullYear(), focusDate.getMonth(), d), time: null });
+    setData({ ...data, date: new Date(focusDate.getFullYear(), focusDate.getMonth(), d) });
   };
-
-  // Slot times depend on the day of week:
-  //   Mon–Fri: 10:00, 11:30, 13:00, 14:30, 16:00, 17:30
-  //   Saturday: 10:30, 12:00, 13:30, 15:00, 16:30
-  //   Sunday is closed (calendar already disables it)
-  const WEEKDAY_SLOTS = ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"];
-  const SATURDAY_SLOTS = ["10:30", "12:00", "13:30", "15:00", "16:30"];
-  const slots = data.date && data.date.getDay() === 6 ? SATURDAY_SLOTS : WEEKDAY_SLOTS;
-  const goneSlots = []; // TODO: fetch booked slots from API
 
   return (
     <div className="booking-form">
@@ -167,14 +168,14 @@ function Step3Date({ t, data, setData, lang }) {
       <p className="help">{t.booking.step3_help}</p>
       <div className="date-picker">
         <div className="dp-head">
-          <button className="filter-chip" onClick={() => setMonthOffset(Math.max(0, monthOffset - 1))} disabled={monthOffset === 0}>‹ Назад</button>
+          <button className="filter-chip" onClick={() => setMonthOffset(Math.max(0, monthOffset - 1))} disabled={monthOffset === 0}>‹ {t.booking.back}</button>
           <span style={{ fontFamily: "var(--f-display)", fontSize: 28 }}>
-            {monthNames[focusDate.getMonth()]} <em style={{ fontFamily: "var(--f-serif)", fontStyle: "italic", color: "var(--champagne-deep)" }}>{focusDate.getFullYear()}</em>
+            {monthLabel} <em style={{ fontFamily: "var(--f-serif)", fontStyle: "italic", color: "var(--champagne-deep)" }}>{focusDate.getFullYear()}</em>
           </span>
-          <button className="filter-chip" onClick={() => setMonthOffset(Math.min(3, monthOffset + 1))}>Напред ›</button>
+          <button className="filter-chip" onClick={() => setMonthOffset(Math.min(3, monthOffset + 1))}>{t.booking.next} ›</button>
         </div>
         <div className="dp-grid">
-          {["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"].map(d => <div key={d} className="dp-dow">{d}</div>)}
+          {dowLabels.map(d => <div key={d} className="dp-dow">{d}</div>)}
           {days.map((d, i) => (
             <div
               key={i}
@@ -183,53 +184,24 @@ function Step3Date({ t, data, setData, lang }) {
             >{d || ""}</div>
           ))}
         </div>
-        {data.date && (
-          <div className="times-grid">
-            {slots.map(s => (
-              <button
-                key={s}
-                className={`time-slot ${data.time === s ? "on" : ""} ${goneSlots.includes(s) ? "gone" : ""}`}
-                onClick={() => !goneSlots.includes(s) && setData({ ...data, time: s, timeConfirmed: false })}
-              >{s}</button>
-            ))}
-          </div>
-        )}
       </div>
 
-      {/* Time selected — confirmation notice */}
-      {data.date && data.time && (
+      {/* No time slots on purpose: the salon calls every client to agree the
+          exact hour (the slots were never synced with the real diary anyway).
+          The visitor picks a preferred day; the time is settled by phone. */}
+      {data.date && (
         <div className="time-confirm-box">
-          {/* Big selected summary */}
           <div className="time-confirm-top">
             <div className="time-confirm-date">
-              {data.date.toLocaleDateString(lang === "bg" ? "bg-BG" : "en-US", { weekday: "long", day: "numeric", month: "long" })}
+              {data.date.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long" })}
             </div>
-            <div className="time-confirm-time">{data.time}</div>
           </div>
-
-          {/* Interactive checkbox notice */}
-          <label
-            className={`time-confirm-notice ${data.timeConfirmed ? "is-checked" : ""}`}
-            style={{ cursor: "pointer", userSelect: "none" }}
-            onClick={() => setData({ ...data, timeConfirmed: !data.timeConfirmed })}
-          >
-            {/* Custom checkbox */}
-            <div className={`time-confirm-checkbox ${data.timeConfirmed ? "checked" : ""}`}>
-              {data.timeConfirmed && (
-                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" width="14" height="14">
-                  <polyline points="2 7 5.5 10.5 12 3.5" />
-                </svg>
-              )}
-            </div>
+          <div className="time-confirm-notice">
             <div>
-              <div className="time-confirm-label">
-                {data.timeConfirmed ? "✓ Прочетено и разбрано" : "Прочетете и потвърдете"}
-              </div>
-              <div className="time-confirm-text">
-                Избраният час е <strong>ориентировъчен</strong>. Ще се свържем с вас в рамките на 24 часа, за да потвърдим и уточним всички детайли на пробата.
-              </div>
+              <div className="time-confirm-label">{t.booking.call_label}</div>
+              <div className="time-confirm-text">{t.booking.call_note}</div>
             </div>
-          </label>
+          </div>
         </div>
       )}
     </div>
@@ -344,8 +316,7 @@ function DressSearch({ t, dressRefs, setDressRefs }) {
 }
 
 function Summary({ t, data, lang, dressRefs, setDressRefs, dressRequired = false }) {
-  const monthNames = ["Януари", "Февруари", "Март", "Април", "Май", "Юни", "Юли", "Август", "Септември", "Октомври", "Ноември", "Декември"];
-  const fmtDate = (d) => d ? `${d.getDate()} ${monthNames[d.getMonth()]} ${d.getFullYear()}` : null;
+  const fmtDate = (d) => d ? d.toLocaleDateString(LOCALE[lang] || LOCALE.bg, { day: "numeric", month: "long", year: "numeric" }) : null;
 
   const dressInfo = (ref) => DRESSES.find(d => d.ref === ref);
   const colLabel = (id) => COLLECTIONS.find(c => c.id === id)?.label || '';
@@ -353,7 +324,7 @@ function Summary({ t, data, lang, dressRefs, setDressRefs, dressRequired = false
   const rows = [
     data.type != null ? t.booking.types[data.type].title : null,
     fmtDate(data.date),
-    data.time,
+    data.date ? t.booking.time_by_phone : null,
     data.name,
   ];
   return (
@@ -420,8 +391,8 @@ function Confirmation({ t, data, setRoute, lang, dressRefs = [] }) {
         <div className="s-eyebrow" style={{ fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: "var(--champagne-deep)", marginBottom: 16 }}>{t.booking.conf_card_title}</div>
         <div className="s-row"><span className="label">{t.booking.summary_rows[3]}</span><span className="val">{data.name}</span></div>
         <div className="s-row"><span className="label">{t.booking.summary_rows[0]}</span><span className="val">{t.booking.types[data.type]?.title}</span></div>
-        <div className="s-row"><span className="label">{t.booking.summary_rows[1]}</span><span className="val">{data.date && data.date.toLocaleDateString(isBg ? "bg-BG" : "en-US")}</span></div>
-        <div className="s-row"><span className="label">{t.booking.summary_rows[2]}</span><span className="val">{data.time}</span></div>
+        <div className="s-row"><span className="label">{t.booking.summary_rows[1]}</span><span className="val">{data.date && data.date.toLocaleDateString(LOCALE[lang] || LOCALE.bg, { day: "numeric", month: "long", year: "numeric" })}</span></div>
+        <div className="s-row"><span className="label">{t.booking.summary_rows[2]}</span><span className="val">{t.booking.time_by_phone}</span></div>
         {dressRefs.length > 0 && (
           <div className="s-row">
             <span className="label">{isBg ? "Рокли" : "Dresses"}</span>
@@ -443,9 +414,9 @@ function BookingPage({ lang, setRoute, dress = null }) {
       el: "Κλείστε ραντεβού για πρόβα — συμβουλευτική στην Areti",
     }[lang],
     description: {
-      bg: "Запазете безплатен час за проба на булчински рокли в Арети, София. Лична консултация с експерт, без обвързване. Изберете дата, час и тип консултация.",
-      en: "Book a free wedding dress fitting at Areti, Sofia. Personal consultation with an expert, no obligation. Choose date, time and consultation type.",
-      el: "Κλείστε ραντεβού για πρόβα νυφικών στην Areti, Σόφια. Προσωπική συμβουλευτική, χωρίς δέσμευση. Επιλέξτε ημερομηνία και ώρα. Μιλάμε ελληνικά.",
+      bg: "Запазете безплатен час за проба на булчински рокли в Арети, София. Лична консултация с експерт, без обвързване. Изберете дата — часа уточняваме по телефона.",
+      en: "Book a free wedding dress fitting at Areti, Sofia. Personal consultation with an expert, no obligation. Pick a date — we confirm the time by phone.",
+      el: "Κλείστε ραντεβού για πρόβα νυφικών στην Areti, Σόφια. Συμβουλευτική χωρίς δέσμευση, την ώρα τη συμφωνούμε τηλεφωνικά. Μιλάμε ελληνικά.",
     }[lang],
     url: "/booking", lang,
     keywords: "запази час булчинска рокля, проба сватбена рокля София, консултация Арети",
@@ -498,7 +469,7 @@ function BookingPage({ lang, setRoute, dress = null }) {
       if (data.type === 1 && dressRefs.length === 0) return false;
       return true;
     }
-    if (step === 1) return data.date && data.time && data.timeConfirmed;
+    if (step === 1) return !!data.date;
     if (step === 2) return data.name && data.email && isValidEmail(data.email) && data.phone && !dressMissing;
     return false;
   };
@@ -506,7 +477,7 @@ function BookingPage({ lang, setRoute, dress = null }) {
   const maxReached = useMemo(() => {
     let m = 0;
     if (data.type != null) m = 1;
-    if (data.date && data.time) m = 2;
+    if (data.date) m = 2;
     return m;
   }, [data]);
 
@@ -539,7 +510,7 @@ function BookingPage({ lang, setRoute, dress = null }) {
                   phone: data.phone || "",
                   type: t.booking.types[data.type]?.title || "",
                   date: data.date ? data.date.toLocaleDateString(lang === "bg" ? "bg-BG" : "en-US") : "",
-                  time: data.time || "",
+                  time: "", // agreed with the client by phone
                   budget: data.budget || "",
                   notes: data.notes || "",
                   dressRefs: dressRefs || [],

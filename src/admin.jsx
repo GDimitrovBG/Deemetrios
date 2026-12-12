@@ -613,7 +613,7 @@ function Dashboard({ bookings, phoneCalls = [], products, articles, user }) {
               {recent.map(b=>(
                 <tr key={b._id}>
                   <td><strong>{b.name}</strong><br/><small style={{color:"#888"}}>{b.email}</small></td>
-                  <td>{b.date} {b.time}</td>
+                  <td>{b.date} {b.time || ""}</td>
                   <td style={{color:"#bbb"}}>{b.type}</td>
                   <td>{(b.dressRefs||[]).map(r=><span key={r} className="adm-pill">#{r}</span>)}</td>
                   <td><Badge status={b.status}/></td>
@@ -667,7 +667,7 @@ function BookingsSection({ bookings, reload, isOwner = false }) {
                     <div><span className="adm-lbl">Тип</span> {b.type}</div>
                     <div><span className="adm-lbl">Локация</span> {b.location}</div>
                     <div><span className="adm-lbl">Дата</span> {b.date}</div>
-                    <div><span className="adm-lbl">Час</span> {b.time}</div>
+                    <div><span className="adm-lbl">Час</span> {b.time || "уточнява се по телефона"}</div>
                   </div>
                   {b.budget && <div style={{marginTop:8}}><span className="adm-lbl">Бюджет:</span> {b.budget}</div>}
                   {isOwner && b.attribution?.label && (
